@@ -30,7 +30,7 @@ endpoint, so Claude runs the tools there from Anthropic's servers:
 |---|---|
 | `list_markets` | Delta India perpetual symbols |
 | `get_candles` | Recent OHLCV bars + range stats |
-| `run_backtest` | Runs a Pine Script v5/v6 `strategy()` on Delta candles with PineTS (TradingView-style broker emulation) and stores the report |
+| `run_backtest` | Runs a Pine Script v4/v5/v6 `strategy()` on Delta candles with PineTS (TradingView-style broker emulation) and stores the report |
 | `get_backtest_trades` | Full trade list of a stored result |
 
 Backtests run in a child process (60 s timeout, 384 MB heap). Results live in memory (last 200) and are

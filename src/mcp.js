@@ -27,7 +27,7 @@ export const TOOLS = [
   {
     name: 'run_backtest',
     description:
-      'Backtest a Pine Script (v5/v6) STRATEGY on Delta Exchange India candles with the PineTS engine (TradingView-compatible broker emulation). ' +
+      'Backtest a Pine Script (v4/v5/v6; v4 is converted to v5 automatically) STRATEGY on Delta Exchange India candles with the PineTS engine (TradingView-compatible broker emulation). ' +
       'The script must declare strategy(...) and place orders with strategy.entry / strategy.exit / strategy.close; set initial_capital, default_qty_type/value, commission and slippage in the strategy() call. ' +
       'Returns the headline report (net profit, win rate, profit factor, max drawdown, Sharpe, Sortino, buy & hold) plus a result_id and result_url for the full report page. ' +
       'Up to 20000 bars per run.',

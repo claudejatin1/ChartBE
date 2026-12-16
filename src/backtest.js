@@ -49,7 +49,7 @@ function runInChild(job) {
 
 /**
  * @param {object} p
- * @param {string} p.script   Pine Script v5/v6 source with a strategy(...) declaration
+ * @param {string} p.script   Pine Script v4/v5/v6 source with a strategy(...) declaration
  * @param {string} p.symbol   Delta perpetual symbol, e.g. BTCUSD
  * @param {string} p.resolution e.g. 15m, 1h, 1d
  * @param {string|number} [p.start] ISO date or unix time; default: `days` before end

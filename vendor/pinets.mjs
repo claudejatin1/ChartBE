@@ -15,7 +15,7 @@ var __decorateClass = (decorators, target, key, kind) => {
   return result2;
 };
 
-// ../../home/user/velachart/vendor/pinets/src/marketData/types.ts
+// ../velachart/vendor/pinets/src/marketData/types.ts
 var INTERVAL_DURATION_MS = {
   "1m": 60 * 1e3,
   "3m": 3 * 60 * 1e3,
@@ -143,7 +143,7 @@ function normalizeCloseTime(data2) {
   }
 }
 
-// ../../home/user/velachart/vendor/pinets/src/timeframe.ts
+// ../velachart/vendor/pinets/src/timeframe.ts
 var MONTH_SECONDS = 2628003;
 var DAY_MS = 864e5;
 var WEEK_MS = 7 * DAY_MS;
@@ -282,7 +282,7 @@ function timeframeBarEnd(barStart, tf) {
   }
 }
 
-// ../../home/user/velachart/vendor/pinets/src/marketData/aggregation.ts
+// ../velachart/vendor/pinets/src/marketData/aggregation.ts
 var isCalendarUnit = (tf) => tf.unit === "D" || tf.unit === "W" || tf.unit === "M";
 var isGridOnly = (tf) => isCalendarUnit(tf) && !(tf.unit === "D" && tf.multiplier === 1);
 function selectSubTimeframe(targetTimeframe, supportedTimeframes) {
@@ -417,7 +417,7 @@ function _estimateExpectedGap(candles) {
   return minGap === Infinity ? 0 : minGap;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/tickerModifier.ts
+// ../velachart/vendor/pinets/src/tickerModifier.ts
 var KNOWN_MODIFIERS = /* @__PURE__ */ new Set(["heikinashi", "standard"]);
 function decodeTickerId(tickerId) {
   if (typeof tickerId === "string" && tickerId.startsWith("={")) {
@@ -459,7 +459,7 @@ function withTickerModifier(tickerId, modifier) {
   return `${base2};${modifier}`;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/errors/PineRuntimeError.ts
+// ../velachart/vendor/pinets/src/errors/PineRuntimeError.ts
 var PineRuntimeError = class extends Error {
   /**
    * The Pine Script method that caused the error (e.g. 'array.get', 'matrix.set').
@@ -476,7 +476,7 @@ var PineRuntimeError = class extends Error {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/security/ExecutionBudget.ts
+// ../velachart/vendor/pinets/src/security/ExecutionBudget.ts
 var ExecutionBudget = class {
   maxLoopIterations;
   maxWorkUnits;
@@ -651,7 +651,7 @@ var ExecutionBudget = class {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/marketData/BaseProvider.ts
+// ../velachart/vendor/pinets/src/marketData/BaseProvider.ts
 function normalizeTimeframeKey(timeframe2) {
   return canonicalTimeframe(timeframe2) ?? timeframe2;
 }
@@ -826,7 +826,7 @@ var BaseProvider = class {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/limits.ts
+// ../velachart/vendor/pinets/src/namespaces/limits.ts
 var MAX_COLLECTION_ELEMENTS = 1e5;
 var MAX_STRING_CODE_UNITS = 1e6;
 function assertStringLength(length, method) {
@@ -857,7 +857,7 @@ function trackRequestContext(context, method) {
 }
 var MAX_CALC_BARS = 1e5;
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/collectionCapacity.ts
+// ../velachart/vendor/pinets/src/namespaces/collectionCapacity.ts
 var COLLECTION_SLOT_BYTES = 8;
 var MAP_ENTRY_BYTES = 32;
 function assertCollectionSize(size4, method) {
@@ -897,7 +897,7 @@ function chargeCollectionWork(context, units, method) {
   context?.executionBudget?.chargeWork(units, method);
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/sliceView.ts
+// ../velachart/vendor/pinets/src/namespaces/array/sliceView.ts
 var MAX_INDEX = 2 ** 32 - 2;
 var parents = /* @__PURE__ */ new WeakMap();
 function registerSliceAlias(alias, view) {
@@ -987,7 +987,7 @@ function createSliceView(parent, start, length, context) {
   return view;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/capacity.ts
+// ../velachart/vendor/pinets/src/namespaces/array/capacity.ts
 var guardedTargets = /* @__PURE__ */ new WeakMap();
 var chargedArrays = /* @__PURE__ */ new WeakMap();
 var ARRAY_STORE = /* @__PURE__ */ Symbol("pine.array.store");
@@ -1065,7 +1065,7 @@ function guardArray(array, context) {
   return guarded;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/abs.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/abs.ts
 function abs(context) {
   return (id) => {
     const plain = arrayStore(id);
@@ -1077,7 +1077,7 @@ function abs(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/avg.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/avg.ts
 function avg(context) {
   return (id) => {
     const plain = arrayStore(id);
@@ -1095,7 +1095,7 @@ function avg(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/PineTypeObject.ts
+// ../velachart/vendor/pinets/src/namespaces/PineTypeObject.ts
 var PineTypeObject = class _PineTypeObject {
   constructor(_definition, context, _udt) {
     this._definition = _definition;
@@ -1153,7 +1153,7 @@ var PineTypeObject = class _PineTypeObject {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/Series.ts
+// ../velachart/vendor/pinets/src/Series.ts
 var Series = class _Series {
   constructor(data2, offset2 = 0) {
     this.data = data2;
@@ -1198,7 +1198,7 @@ var Series = class _Series {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/color/PineColor.ts
+// ../velachart/vendor/pinets/src/namespaces/color/PineColor.ts
 function parseColorToRGBA(color2) {
   if (!color2 || typeof color2 !== "string") return null;
   if (color2.startsWith("#")) {
@@ -1428,7 +1428,7 @@ var PineColor = class {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/Types.ts
+// ../velachart/vendor/pinets/src/namespaces/Types.ts
 var Types_exports = {};
 __export(Types_exports, {
   adjustment: () => adjustment,
@@ -1755,7 +1755,7 @@ var types = {
 };
 var Types_default = types;
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/utils.ts
+// ../velachart/vendor/pinets/src/namespaces/array/utils.ts
 function isNa2(value) {
   return value === void 0 || value === null || typeof value === "number" && isNaN(value);
 }
@@ -1895,7 +1895,7 @@ function isValueOfType(value, type) {
   return false;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/binary_search.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/binary_search.ts
 function binary_search(context) {
   return (id, value, sort_field) => {
     const plain = arrayStore(id);
@@ -1919,7 +1919,7 @@ function binary_search(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/binary_search_leftmost.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/binary_search_leftmost.ts
 function binary_search_leftmost(context) {
   return (id, value, sort_field) => {
     const plain = arrayStore(id);
@@ -1942,7 +1942,7 @@ function binary_search_leftmost(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/binary_search_rightmost.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/binary_search_rightmost.ts
 function binary_search_rightmost(context) {
   return (id, value, sort_field) => {
     const plain = arrayStore(id);
@@ -1965,7 +1965,7 @@ function binary_search_rightmost(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/clear.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/clear.ts
 function clear(context) {
   return (id) => {
     const plain = arrayStore(id);
@@ -1973,7 +1973,7 @@ function clear(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/concat.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/concat.ts
 function concat(context) {
   return (id, other) => {
     const values2 = Array.from(arrayStore(other));
@@ -1985,7 +1985,7 @@ function concat(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/copy.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/copy.ts
 function copy(context) {
   return (id) => {
     const plain = arrayStore(id);
@@ -1993,7 +1993,7 @@ function copy(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/covariance.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/covariance.ts
 function covariance(context) {
   return (arr1, arr2, biased = true) => {
     const a1 = arrayStore(arr1);
@@ -2028,7 +2028,7 @@ function covariance(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/every.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/every.ts
 function every(context) {
   return (id) => {
     const plain = arrayStore(id);
@@ -2037,7 +2037,7 @@ function every(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/fill.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/fill.ts
 function fill(context) {
   return (id, value, index_from = 0, index_to) => {
     const plain = arrayStore(id);
@@ -2056,7 +2056,7 @@ function fill(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/first.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/first.ts
 function first(context) {
   return (id) => {
     const plain = arrayStore(id);
@@ -2065,7 +2065,7 @@ function first(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/get.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/get.ts
 function get(context) {
   return (id, index) => {
     const plain = arrayStore(id);
@@ -2080,7 +2080,7 @@ function get(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/includes.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/includes.ts
 function includes(context) {
   return (id, value) => {
     const plain = arrayStore(id);
@@ -2088,7 +2088,7 @@ function includes(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/indexof.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/indexof.ts
 function indexof(context) {
   return (id, value) => {
     const plain = arrayStore(id);
@@ -2096,7 +2096,7 @@ function indexof(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/insert.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/insert.ts
 function insert(context) {
   return (id, index, value) => {
     if (!isValueOfType(value, id.type)) {
@@ -2119,7 +2119,7 @@ function insert(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/numberFormat.ts
+// ../velachart/vendor/pinets/src/namespaces/numberFormat.ts
 function plainDecimal(abs3, shift2 = 0) {
   const m = String(abs3).match(/^(\d+)(?:\.(\d+))?(?:e([+-]\d+))?$/);
   if (!m) return [String(abs3), ""];
@@ -2283,7 +2283,7 @@ function formatVolume(value) {
   return (value < 0 && text3 !== "0" ? "-" : "") + text3 + (unit ? unit[1] : "");
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/format.ts
+// ../velachart/vendor/pinets/src/namespaces/array/format.ts
 var MAX_NESTED_ARRAY_DEPTH = 256;
 var isNa3 = (v) => v === null || v === void 0 || typeof v === "number" && Number.isNaN(v);
 function elementText(arr, v, number) {
@@ -2333,7 +2333,7 @@ function assertBoundedLength(length, maxLength2, method) {
   }
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/join.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/join.ts
 function join(context) {
   return (id, separator = "") => {
     return boundedArrayJoin(id, separator, MAX_STRING_CODE_UNITS, "array.join", (work, bytes) => {
@@ -2343,7 +2343,7 @@ function join(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/last.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/last.ts
 function last(context) {
   return (id) => {
     const plain = arrayStore(id);
@@ -2352,7 +2352,7 @@ function last(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/lastindexof.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/lastindexof.ts
 function lastindexof(context) {
   return (id, value) => {
     const plain = arrayStore(id);
@@ -2365,7 +2365,7 @@ function lastindexof(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/max.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/max.ts
 function max(context) {
   return (id, nth = 0) => {
     const plain = arrayStore(id);
@@ -2387,7 +2387,7 @@ function max(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/median.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/median.ts
 function median(context) {
   return (id) => {
     const plain = arrayStore(id);
@@ -2401,7 +2401,7 @@ function median(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/min.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/min.ts
 function min(context) {
   return (id, nth = 0) => {
     const plain = arrayStore(id);
@@ -2423,7 +2423,7 @@ function min(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/mode.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/mode.ts
 function mode(context) {
   return (id) => {
     const plain = arrayStore(id);
@@ -2456,7 +2456,7 @@ function mode(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/percentile_linear_interpolation.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/percentile_linear_interpolation.ts
 var METHOD = "array.percentile_linear_interpolation";
 function percentile_linear_interpolation(context) {
   return (id, percentage) => {
@@ -2485,7 +2485,7 @@ function percentile_linear_interpolation(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/percentile_nearest_rank.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/percentile_nearest_rank.ts
 function percentile_nearest_rank(context) {
   return (id, percentage) => {
     const plain = arrayStore(id);
@@ -2512,7 +2512,7 @@ function percentile_nearest_rank(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/percentrank.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/percentrank.ts
 function percentrank(context) {
   return (id, index) => {
     const plain = arrayStore(id);
@@ -2531,7 +2531,7 @@ function percentrank(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/pop.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/pop.ts
 function pop(context) {
   return (id) => {
     const plain = arrayStore(id);
@@ -2540,7 +2540,7 @@ function pop(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/push.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/push.ts
 function push(context) {
   return (id, value) => {
     if (!isValueOfType(value, id.type)) {
@@ -2555,14 +2555,14 @@ function push(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/range.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/range.ts
 function range(context) {
   return (id) => {
     return context.precision(context.pine.array.max(id) - context.pine.array.min(id));
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/remove.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/remove.ts
 function remove(context) {
   return (id, index) => {
     const plain = arrayStore(id);
@@ -2577,7 +2577,7 @@ function remove(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/reverse.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/reverse.ts
 function reverse(context) {
   return (id) => {
     const plain = arrayStore(id);
@@ -2585,7 +2585,7 @@ function reverse(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/set.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/set.ts
 function set(context) {
   return (id, index, value) => {
     const plain = arrayStore(id);
@@ -2605,7 +2605,7 @@ function set(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/shift.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/shift.ts
 function shift(context) {
   return (id) => {
     const plain = arrayStore(id);
@@ -2614,7 +2614,7 @@ function shift(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/size.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/size.ts
 function size2(context) {
   return (id) => {
     const plain = arrayStore(id);
@@ -2622,7 +2622,7 @@ function size2(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/slice.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/slice.ts
 function slice(context) {
   return (id, index_from = 0, index_to) => {
     const size4 = id.array.length;
@@ -2635,7 +2635,7 @@ function slice(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/some.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/some.ts
 function some(context) {
   return (id) => {
     const plain = arrayStore(id);
@@ -2643,7 +2643,7 @@ function some(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/sort.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/sort.ts
 function sort(context) {
   return (id, _order = 1 /* ascending */, sort_field) => {
     const plain = arrayStore(id);
@@ -2655,7 +2655,7 @@ function sort(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/sort_indices.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/sort_indices.ts
 function sort_indices(context) {
   return (id, _order = 1 /* ascending */, sort_field) => {
     const plain = arrayStore(id);
@@ -2665,7 +2665,7 @@ function sort_indices(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/standardize.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/standardize.ts
 function standardize(context) {
   return (id) => {
     const plain = arrayStore(id);
@@ -2693,7 +2693,7 @@ function standardize(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/stdev.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/stdev.ts
 function stdev(context) {
   return (id, biased = true) => {
     const plain = arrayStore(id);
@@ -2724,7 +2724,7 @@ function stdev(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/sum.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/sum.ts
 function sum(context) {
   return (id) => {
     const plain = arrayStore(id);
@@ -2741,7 +2741,7 @@ function sum(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/unshift.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/unshift.ts
 function unshift(context) {
   return (id, value) => {
     if (!isValueOfType(value, id.type)) {
@@ -2756,7 +2756,7 @@ function unshift(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/variance.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/variance.ts
 function variance(context) {
   return (id, biased = true) => {
     const plain = arrayStore(id);
@@ -2784,7 +2784,7 @@ function variance(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/namedArgs.ts
+// ../velachart/vendor/pinets/src/namespaces/namedArgs.ts
 var isBag = (a) => a !== null && typeof a === "object" && Object.getPrototypeOf(a) === Object.prototype;
 function spreadNamedArgs(args, params, skip = 0) {
   if (!params) return args;
@@ -2806,7 +2806,7 @@ function withNamedArgs(fn, params) {
   return (...args) => fn(...spreadNamedArgs(args, params));
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/collectionParams.ts
+// ../velachart/vendor/pinets/src/namespaces/collectionParams.ts
 var ID = ["id"];
 var one = (name) => ["id", name];
 var ARRAY_PARAMS = {
@@ -2917,7 +2917,7 @@ var MAP_PARAMS = {
   values: ID
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/PineArrayObject.ts
+// ../velachart/vendor/pinets/src/namespaces/array/PineArrayObject.ts
 var PineArrayObject = class {
   constructor(array, type, context) {
     this.type = type;
@@ -3168,7 +3168,7 @@ var PineArrayObject = class {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/from.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/from.ts
 function from(context) {
   return (...values2) => {
     const type = inferArrayType(values2);
@@ -3176,7 +3176,7 @@ function from(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/new.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/new.ts
 function new_fn(context) {
   return (size4, initial_value) => {
     const safeSize = typeof size4 === "number" && size4 > 0 && !isNaN(size4) ? Math.floor(size4) : 0;
@@ -3193,7 +3193,7 @@ function new_fn(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/new_bool.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/new_bool.ts
 function new_bool(context) {
   return (size4 = 0, initial_value) => {
     const safeSize = typeof size4 === "number" && size4 > 0 && !isNaN(size4) ? Math.floor(size4) : 0;
@@ -3203,7 +3203,7 @@ function new_bool(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/new_box.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/new_box.ts
 function new_box(context) {
   return (size4 = 0, initial_value = null) => {
     const safeSize = typeof size4 === "number" && size4 > 0 && !isNaN(size4) ? Math.floor(size4) : 0;
@@ -3212,7 +3212,7 @@ function new_box(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/new_color.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/new_color.ts
 function new_color(context) {
   return (size4 = 0, initial_value = null) => {
     const safeSize = typeof size4 === "number" && size4 > 0 && !isNaN(size4) ? Math.floor(size4) : 0;
@@ -3221,7 +3221,7 @@ function new_color(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/new_float.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/new_float.ts
 function new_float(context) {
   return (size4 = 0, initial_value = NaN) => {
     const safeSize = typeof size4 === "number" && size4 > 0 && !isNaN(size4) ? Math.floor(size4) : 0;
@@ -3230,7 +3230,7 @@ function new_float(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/new_int.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/new_int.ts
 function new_int(context) {
   return (size4 = 0, initial_value = NaN) => {
     const safeSize = typeof size4 === "number" && size4 > 0 && !isNaN(size4) ? Math.floor(size4) : 0;
@@ -3239,7 +3239,7 @@ function new_int(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/new_label.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/new_label.ts
 function new_label(context) {
   return (size4 = 0, initial_value = null) => {
     const safeSize = typeof size4 === "number" && size4 > 0 && !isNaN(size4) ? Math.floor(size4) : 0;
@@ -3248,7 +3248,7 @@ function new_label(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/new_line.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/new_line.ts
 function new_line(context) {
   return (size4 = 0, initial_value = null) => {
     const safeSize = typeof size4 === "number" && size4 > 0 && !isNaN(size4) ? Math.floor(size4) : 0;
@@ -3257,7 +3257,7 @@ function new_line(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/new_linefill.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/new_linefill.ts
 function new_linefill(context) {
   return (size4 = 0, initial_value = null) => {
     const safeSize = typeof size4 === "number" && size4 > 0 && !isNaN(size4) ? Math.floor(size4) : 0;
@@ -3266,7 +3266,7 @@ function new_linefill(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/new_string.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/new_string.ts
 function new_string(context) {
   return (size4 = 0, initial_value = "") => {
     const safeSize = typeof size4 === "number" && size4 > 0 && !isNaN(size4) ? Math.floor(size4) : 0;
@@ -3275,7 +3275,7 @@ function new_string(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/new_table.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/new_table.ts
 function new_table(context) {
   return (size4 = 0, initial_value = null) => {
     const safeSize = typeof size4 === "number" && size4 > 0 && !isNaN(size4) ? Math.floor(size4) : 0;
@@ -3284,21 +3284,21 @@ function new_table(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/param.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/param.ts
 function param(context) {
   return (source2, index = 0) => {
     return Series.from(source2).get(index);
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/methods/__from_int.ts
+// ../velachart/vendor/pinets/src/namespaces/array/methods/__from_int.ts
 function __from_int(context) {
   return (...values2) => {
     return new PineArrayObject([...values2], "int" /* int */, context);
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/array/array.index.ts
+// ../velachart/vendor/pinets/src/namespaces/array/array.index.ts
 var PineArray = class {
   constructor(context) {
     this.context = context;
@@ -3363,14 +3363,14 @@ var PineArray = class {
   context;
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/map/methods/clear.ts
+// ../velachart/vendor/pinets/src/namespaces/map/methods/clear.ts
 function clear2(context) {
   return (id) => {
     id.map.clear();
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/map/utils.ts
+// ../velachart/vendor/pinets/src/namespaces/map/utils.ts
 function resolveMapKey(map, key) {
   if (map.has(key)) return key;
   const ck = colorKey(key);
@@ -3381,14 +3381,14 @@ function resolveMapKey(map, key) {
   return key;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/map/methods/contains.ts
+// ../velachart/vendor/pinets/src/namespaces/map/methods/contains.ts
 function contains(context) {
   return (id, key) => {
     return id.map.has(resolveMapKey(id.map, key));
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/map/methods/copy.ts
+// ../velachart/vendor/pinets/src/namespaces/map/methods/copy.ts
 function copy2(context) {
   return (id) => {
     const newMap = new PineMapObject(context);
@@ -3398,7 +3398,7 @@ function copy2(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/map/methods/get.ts
+// ../velachart/vendor/pinets/src/namespaces/map/methods/get.ts
 function get2(context) {
   return (id, key) => {
     const val = id.map.get(resolveMapKey(id.map, key));
@@ -3407,7 +3407,7 @@ function get2(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/map/methods/keys.ts
+// ../velachart/vendor/pinets/src/namespaces/map/methods/keys.ts
 function keys(context) {
   return (id) => {
     const keysArray = Array.from(id.map.keys());
@@ -3416,7 +3416,7 @@ function keys(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/map/methods/put.ts
+// ../velachart/vendor/pinets/src/namespaces/map/methods/put.ts
 function put(context) {
   return (id, key, value) => {
     const k = resolveMapKey(id.map, key);
@@ -3426,7 +3426,7 @@ function put(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/map/methods/put_all.ts
+// ../velachart/vendor/pinets/src/namespaces/map/methods/put_all.ts
 function put_all(context) {
   return (id, id2) => {
     const projected = new Map(id.map);
@@ -3438,7 +3438,7 @@ function put_all(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/map/methods/remove.ts
+// ../velachart/vendor/pinets/src/namespaces/map/methods/remove.ts
 function remove2(context) {
   return (id, key) => {
     const k = resolveMapKey(id.map, key);
@@ -3448,14 +3448,14 @@ function remove2(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/map/methods/size.ts
+// ../velachart/vendor/pinets/src/namespaces/map/methods/size.ts
 function size3(context) {
   return (id) => {
     return id.map.size;
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/map/methods/values.ts
+// ../velachart/vendor/pinets/src/namespaces/map/methods/values.ts
 function values(context) {
   return (id) => {
     const valuesArray = Array.from(id.map.values());
@@ -3464,7 +3464,7 @@ function values(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/map/capacity.ts
+// ../velachart/vendor/pinets/src/namespaces/map/capacity.ts
 var BoundedPineMap = class extends Map {
   constructor(context) {
     super();
@@ -3480,7 +3480,7 @@ var BoundedPineMap = class extends Map {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/map/PineMapObject.ts
+// ../velachart/vendor/pinets/src/namespaces/map/PineMapObject.ts
 var PineMapObject = class {
   constructor(context) {
     this.context = context;
@@ -3553,7 +3553,7 @@ var PineMapObject = class {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/map/methods/new.ts
+// ../velachart/vendor/pinets/src/namespaces/map/methods/new.ts
 function new_fn2(context) {
   return (valueType) => {
     const map = new PineMapObject(context);
@@ -3562,14 +3562,14 @@ function new_fn2(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/map/methods/param.ts
+// ../velachart/vendor/pinets/src/namespaces/map/methods/param.ts
 function param2(context) {
   return (source2, index = 0) => {
     return Series.from(source2).get(index);
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/map/map.index.ts
+// ../velachart/vendor/pinets/src/namespaces/map/map.index.ts
 var PineMap = class {
   constructor(context) {
     this.context = context;
@@ -3589,7 +3589,7 @@ var PineMap = class {
   context;
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/indexValidation.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/indexValidation.ts
 function assertMatrixIndex(index, size4, axis, method, allowEnd = false) {
   if (Number.isSafeInteger(index) && index >= 0 && (allowEnd ? index <= size4 : index < size4)) {
     return;
@@ -3600,7 +3600,7 @@ function assertMatrixIndex(index, size4, axis, method, allowEnd = false) {
   throw new PineRuntimeError(`${label} index ${shown} is out of bounds, matrix has ${size4} ${units}.`, method);
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/capacity.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/capacity.ts
 function indexOf(prop) {
   if (typeof prop !== "string" || !/^(0|[1-9]\d*)$/.test(prop)) return -1;
   const index = Number(prop);
@@ -3725,7 +3725,7 @@ function guardGrid(data2, context) {
   });
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/add_col.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/add_col.ts
 function add_col(context) {
   return (id, column_index, values2) => {
     const store = matrixStore(id);
@@ -3767,7 +3767,7 @@ function add_col(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/add_row.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/add_row.ts
 function add_row(context) {
   return (id, row_index, values2) => {
     const store = matrixStore(id);
@@ -3815,7 +3815,7 @@ function add_row(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/avg.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/avg.ts
 function avg2(context) {
   return (id) => {
     const idRows = matrixStore(id);
@@ -3839,7 +3839,7 @@ function avg2(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/col.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/col.ts
 function col(context) {
   return (id, column) => {
     const idRows = matrixStore(id);
@@ -3855,7 +3855,7 @@ function col(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/columns.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/columns.ts
 function columns(context) {
   return (id) => {
     const idRows = matrixStore(id);
@@ -3864,7 +3864,7 @@ function columns(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/concat.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/concat.ts
 function concat2(context) {
   return (id, id2) => {
     const store = matrixStore(id);
@@ -3889,7 +3889,7 @@ function concat2(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/copy.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/copy.ts
 function copy3(context) {
   return (id) => {
     const source2 = matrixStore(id);
@@ -3901,7 +3901,7 @@ function copy3(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/det.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/det.ts
 function determinant(matrix) {
   const n = matrix.length;
   if (n === 0) return 0;
@@ -3937,7 +3937,7 @@ function det(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/diff.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/diff.ts
 function diff(context) {
   return (id, id2) => {
     const idRows = matrixStore(id);
@@ -3967,7 +3967,7 @@ function diff(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/eigenvalues.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/eigenvalues.ts
 function calculateEigenvalues(matrix) {
   const n = matrix.length;
   if (n !== 2) return Array(n).fill(NaN);
@@ -3998,7 +3998,7 @@ function eigenvalues(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/eigenvectors.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/eigenvectors.ts
 function eigenvectors(context) {
   return (id) => {
     const idRows = matrixStore(id);
@@ -4012,7 +4012,7 @@ function eigenvectors(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/elements_count.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/elements_count.ts
 function elements_count(context) {
   return (id) => {
     const idRows = matrixStore(id);
@@ -4022,7 +4022,7 @@ function elements_count(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/fill.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/fill.ts
 function fill2(context) {
   return (id, value, from_row, to_row, from_col, to_col) => {
     const idRows = matrixStore(id);
@@ -4046,7 +4046,7 @@ function fill2(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/get.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/get.ts
 function get3(context) {
   return (id, row2, col2) => {
     const idRows = matrixStore(id);
@@ -4059,7 +4059,7 @@ function get3(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/inv.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/inv.ts
 function inverse(matrix) {
   const n = matrix.length;
   if (n === 0) return [];
@@ -4126,7 +4126,7 @@ function inv(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/is_antidiagonal.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/is_antidiagonal.ts
 function is_antidiagonal(context) {
   return (id) => {
     const idRows = matrixStore(id);
@@ -4145,7 +4145,7 @@ function is_antidiagonal(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/is_antisymmetric.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/is_antisymmetric.ts
 function is_antisymmetric(context) {
   return (id) => {
     const idRows = matrixStore(id);
@@ -4162,7 +4162,7 @@ function is_antisymmetric(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/is_binary.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/is_binary.ts
 function is_binary(context) {
   return (id) => {
     const idRows = matrixStore(id);
@@ -4179,7 +4179,7 @@ function is_binary(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/is_diagonal.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/is_diagonal.ts
 function is_diagonal(context) {
   return (id) => {
     const idRows = matrixStore(id);
@@ -4198,7 +4198,7 @@ function is_diagonal(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/is_identity.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/is_identity.ts
 function is_identity(context) {
   return (id) => {
     const idRows = matrixStore(id);
@@ -4219,7 +4219,7 @@ function is_identity(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/is_square.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/is_square.ts
 function is_square(context) {
   return (id) => {
     const idRows = matrixStore(id);
@@ -4230,7 +4230,7 @@ function is_square(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/is_stochastic.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/is_stochastic.ts
 function is_stochastic(context) {
   return (id) => {
     const idRows = matrixStore(id);
@@ -4250,7 +4250,7 @@ function is_stochastic(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/is_symmetric.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/is_symmetric.ts
 function is_symmetric(context) {
   return (id) => {
     const idRows = matrixStore(id);
@@ -4267,7 +4267,7 @@ function is_symmetric(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/is_triangular.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/is_triangular.ts
 function is_triangular(context) {
   return (id) => {
     const idRows = matrixStore(id);
@@ -4287,7 +4287,7 @@ function is_triangular(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/is_zero.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/is_zero.ts
 function is_zero(context) {
   return (id) => {
     const idRows = matrixStore(id);
@@ -4303,7 +4303,7 @@ function is_zero(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/kron.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/kron.ts
 function kron(context) {
   return (id, id2) => {
     const idRows = matrixStore(id);
@@ -4332,7 +4332,7 @@ function kron(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/max.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/max.ts
 function max2(context) {
   return (id) => {
     const idRows = matrixStore(id);
@@ -4354,7 +4354,7 @@ function max2(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/median.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/median.ts
 function median2(context) {
   return (id) => {
     const idRows = matrixStore(id);
@@ -4381,7 +4381,7 @@ function median2(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/min.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/min.ts
 function min2(context) {
   return (id) => {
     const idRows = matrixStore(id);
@@ -4403,7 +4403,7 @@ function min2(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/mode.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/mode.ts
 function mode2(context) {
   return (id) => {
     const idRows = matrixStore(id);
@@ -4432,7 +4432,7 @@ function mode2(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/mult.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/mult.ts
 function mult(context) {
   return (id, id2) => {
     const idRows = matrixStore(id);
@@ -4488,7 +4488,7 @@ function mult(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/pinv.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/pinv.ts
 function pinv(context) {
   return (id) => {
     const A = matrixStore(id);
@@ -4547,7 +4547,7 @@ function pinv(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/pow.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/pow.ts
 function pow(context) {
   return (id, power) => {
     const source2 = matrixStore(id);
@@ -4601,7 +4601,7 @@ function pow(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/rank.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/rank.ts
 function rank(context) {
   return (id) => {
     const source2 = matrixStore(id);
@@ -4631,7 +4631,7 @@ function rank(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/remove_col.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/remove_col.ts
 function remove_col(context) {
   return (id, column_index) => {
     const store = matrixStore(id);
@@ -4649,7 +4649,7 @@ function remove_col(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/remove_row.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/remove_row.ts
 function remove_row(context) {
   return (id, row_index) => {
     const store = matrixStore(id);
@@ -4661,7 +4661,7 @@ function remove_row(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/reshape.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/reshape.ts
 function reshape(context) {
   return (id, rows2, cols) => {
     const source2 = matrixStore(id);
@@ -4693,7 +4693,7 @@ function reshape(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/reverse.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/reverse.ts
 function reverse2(context) {
   return (id) => {
     const store = matrixStore(id);
@@ -4705,7 +4705,7 @@ function reverse2(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/row.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/row.ts
 function row(context) {
   return (id, row2) => {
     const idRows = matrixStore(id);
@@ -4716,7 +4716,7 @@ function row(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/rows.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/rows.ts
 function rows(context) {
   return (id) => {
     const idRows = matrixStore(id);
@@ -4724,7 +4724,7 @@ function rows(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/set.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/set.ts
 function set2(context) {
   return (id, row2, col2, value) => {
     const idRows = matrixStore(id);
@@ -4736,7 +4736,7 @@ function set2(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/sort.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/sort.ts
 function sort2(context) {
   return (id, column = 0, _order = 1 /* ascending */, sort_field) => {
     const store = matrixStore(id);
@@ -4752,7 +4752,7 @@ function sort2(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/submatrix.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/submatrix.ts
 function submatrix(context) {
   return (id, from_row, to_row, from_col, to_col) => {
     const idRows = matrixStore(id);
@@ -4783,7 +4783,7 @@ function submatrix(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/sum.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/sum.ts
 function sum2(context) {
   return (id, id2) => {
     const idRows = matrixStore(id);
@@ -4813,7 +4813,7 @@ function sum2(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/swap_columns.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/swap_columns.ts
 function swap_columns(context) {
   return (id, col1, col2) => {
     const idRows = matrixStore(id);
@@ -4829,7 +4829,7 @@ function swap_columns(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/swap_rows.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/swap_rows.ts
 function swap_rows(context) {
   return (id, row1, row2) => {
     const store = matrixStore(id);
@@ -4843,7 +4843,7 @@ function swap_rows(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/trace.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/trace.ts
 function trace(context) {
   return (id) => {
     const idRows = matrixStore(id);
@@ -4859,7 +4859,7 @@ function trace(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/transpose.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/transpose.ts
 function transpose(context) {
   return (id) => {
     const idRows = matrixStore(id);
@@ -4877,7 +4877,7 @@ function transpose(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/PineMatrixObject.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/PineMatrixObject.ts
 var PineMatrixObject = class {
   constructor(rows2 = 0, cols = 0, initialValue = NaN, context) {
     this.context = context;
@@ -5155,21 +5155,21 @@ var PineMatrixObject = class {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/new.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/new.ts
 function new_fn3(context) {
   return (rows2, cols, initial_value) => {
     return new PineMatrixObject(rows2, cols, initial_value, context);
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/methods/param.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/methods/param.ts
 function param3(context) {
   return (source2, index = 0) => {
     return Series.from(source2).get(index);
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/matrix/matrix.index.ts
+// ../velachart/vendor/pinets/src/namespaces/matrix/matrix.index.ts
 var PineMatrix = class {
   constructor(context) {
     this.context = context;
@@ -5237,7 +5237,7 @@ var PineMatrix = class {
   context;
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/Barstate.ts
+// ../velachart/vendor/pinets/src/namespaces/Barstate.ts
 var Barstate = class {
   constructor(context) {
     this.context = context;
@@ -5289,7 +5289,7 @@ var Barstate = class {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/chart/ChartPointObject.ts
+// ../velachart/vendor/pinets/src/namespaces/chart/ChartPointObject.ts
 var ChartPointObject = class _ChartPointObject {
   time;
   index;
@@ -5307,7 +5307,7 @@ var ChartPointObject = class _ChartPointObject {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/utils.ts
+// ../velachart/vendor/pinets/src/namespaces/utils.ts
 function isPlot(arg) {
   return typeof arg === "object" && arg && (arg.title !== void 0 || arg._plotKey !== void 0) && arg.data !== void 0 && arg.options !== void 0;
 }
@@ -5396,7 +5396,7 @@ function parseArgsForPineParams(args, signatures, types3, override) {
   return { ...options, ...options_arg, ...override };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/sessionSpec.ts
+// ../velachart/vendor/pinets/src/namespaces/sessionSpec.ts
 var WINDOW_RE = /^(\d{2})(\d{2})-(\d{2})(\d{2})$/;
 function parseSessionSpec(spec) {
   if (typeof spec !== "string") return null;
@@ -5443,7 +5443,7 @@ function isInSessionSpec(spec, minutesOfDay, jsDayOfWeek) {
   return false;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/tradingPeriod.ts
+// ../velachart/vendor/pinets/src/namespaces/tradingPeriod.ts
 var DAY_MS2 = 864e5;
 var MEMO_LIMIT = 4096;
 var openBySession = /* @__PURE__ */ new Map();
@@ -5489,7 +5489,7 @@ function tradingPeriodStart(timestamp, tf, timezone, session2) {
   return remember(openMemo, key, localTimeToUTC(openDay, hhmm, timezone));
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/Time.ts
+// ../velachart/vendor/pinets/src/namespaces/Time.ts
 var MAX_PERIOD_STEPS = 5e3;
 function unwrapTimeArgs(args) {
   const unwrap2 = (a) => a instanceof Series ? a.get(0) : a;
@@ -5729,7 +5729,7 @@ var EXTRACTORS = {
   year: (parts) => parts.year
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/Session.ts
+// ../velachart/vendor/pinets/src/namespaces/Session.ts
 var Session = class {
   constructor(context) {
     this.context = context;
@@ -5776,7 +5776,7 @@ var Session = class {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/silentInSecondary.ts
+// ../velachart/vendor/pinets/src/namespaces/silentInSecondary.ts
 function silentInSecondary(_target, _propertyKey, descriptor) {
   const original = descriptor.value;
   if (typeof original !== "function") return descriptor;
@@ -5789,7 +5789,7 @@ function silentInSecondary(_target, _propertyKey, descriptor) {
   return descriptor;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/drawingPolicy.ts
+// ../velachart/vendor/pinets/src/namespaces/drawingPolicy.ts
 var MAX_DRAWING_CREATIONS_PER_BAR = 5e3;
 var DECLARED_DRAWING_MAXIMA = {
   max_lines_count: 500,
@@ -5863,7 +5863,7 @@ var DrawingStore = class {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/alertEvents.ts
+// ../velachart/vendor/pinets/src/namespaces/alertEvents.ts
 function alertsFireOnBar(context) {
   if (context.isSecondaryContext) return false;
   if ((context._alertMode || "realtime") === "all") return true;
@@ -6013,7 +6013,7 @@ function orderFillAlert(context, fill3) {
   });
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/Core.ts
+// ../velachart/vendor/pinets/src/namespaces/Core.ts
 var TIMESTAMP_SIGNATURES = [
   // timestamp(dateString)
   ["dateString"],
@@ -6495,7 +6495,7 @@ __decorateClass([
   silentInSecondary
 ], Core.prototype, "alertcondition", 1);
 
-// ../../home/user/velachart/vendor/pinets/src/Indicator/keyedProxy.ts
+// ../velachart/vendor/pinets/src/Indicator/keyedProxy.ts
 function buildKeyedProxy(entries, label, onSet, seedValues, keyNoun = "key") {
   const values2 = /* @__PURE__ */ Object.create(null);
   const entryByKey = /* @__PURE__ */ new Map();
@@ -6602,7 +6602,7 @@ function describe(v) {
   return String(v);
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/input/utils.ts
+// ../velachart/vendor/pinets/src/namespaces/input/utils.ts
 var SOURCE_BUILTINS = /* @__PURE__ */ new Set(["open", "high", "low", "close", "hl2", "hlc3", "ohlc4", "hlcc4", "volume"]);
 function resolveSourceName(context, name) {
   if (!SOURCE_BUILTINS.has(name)) return void 0;
@@ -6692,7 +6692,7 @@ function parseInputOptionsCached(context, args) {
   return options;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/input/methods/any.ts
+// ../velachart/vendor/pinets/src/namespaces/input/methods/any.ts
 function any(context) {
   return (...args) => {
     const options = parseInputOptions(args);
@@ -6705,7 +6705,7 @@ function any(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/input/methods/bool.ts
+// ../velachart/vendor/pinets/src/namespaces/input/methods/bool.ts
 function bool(context) {
   return (...args) => {
     const options = parseInputOptionsCached(context, args);
@@ -6713,7 +6713,7 @@ function bool(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/input/methods/color.ts
+// ../velachart/vendor/pinets/src/namespaces/input/methods/color.ts
 function color(context) {
   return (...args) => {
     const options = parseInputOptionsCached(context, args);
@@ -6721,7 +6721,7 @@ function color(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/input/methods/enum.ts
+// ../velachart/vendor/pinets/src/namespaces/input/methods/enum.ts
 function enum_fn(context) {
   return (...args) => {
     const options = parseInputOptionsCached(context, args);
@@ -6729,7 +6729,7 @@ function enum_fn(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/input/methods/float.ts
+// ../velachart/vendor/pinets/src/namespaces/input/methods/float.ts
 function float(context) {
   return (...args) => {
     const options = parseInputOptionsCached(context, args);
@@ -6737,7 +6737,7 @@ function float(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/input/methods/int.ts
+// ../velachart/vendor/pinets/src/namespaces/input/methods/int.ts
 function int(context) {
   return (...args) => {
     const options = parseInputOptionsCached(context, args);
@@ -6745,7 +6745,7 @@ function int(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/input/methods/param.ts
+// ../velachart/vendor/pinets/src/namespaces/input/methods/param.ts
 function param4(context) {
   return (source2, index = 0) => {
     const val = Series.from(source2).get(index);
@@ -6753,7 +6753,7 @@ function param4(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/input/methods/price.ts
+// ../velachart/vendor/pinets/src/namespaces/input/methods/price.ts
 function price(context) {
   return (...args) => {
     const options = parseInputOptionsCached(context, args);
@@ -6761,7 +6761,7 @@ function price(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/input/methods/session.ts
+// ../velachart/vendor/pinets/src/namespaces/input/methods/session.ts
 function session(context) {
   return (...args) => {
     const options = parseInputOptionsCached(context, args);
@@ -6769,7 +6769,7 @@ function session(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/input/methods/source.ts
+// ../velachart/vendor/pinets/src/namespaces/input/methods/source.ts
 function source(context) {
   return (...args) => {
     const options = parseInputOptions(args);
@@ -6782,7 +6782,7 @@ function source(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/input/methods/string.ts
+// ../velachart/vendor/pinets/src/namespaces/input/methods/string.ts
 function string(context) {
   return (...args) => {
     const options = parseInputOptionsCached(context, args);
@@ -6790,7 +6790,7 @@ function string(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/input/methods/symbol.ts
+// ../velachart/vendor/pinets/src/namespaces/input/methods/symbol.ts
 function symbol(context) {
   return (...args) => {
     const options = parseInputOptionsCached(context, args);
@@ -6798,7 +6798,7 @@ function symbol(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/input/methods/text_area.ts
+// ../velachart/vendor/pinets/src/namespaces/input/methods/text_area.ts
 function text_area(context) {
   return (...args) => {
     const options = parseInputOptionsCached(context, args);
@@ -6806,7 +6806,7 @@ function text_area(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/input/methods/time.ts
+// ../velachart/vendor/pinets/src/namespaces/input/methods/time.ts
 function time(context) {
   return (...args) => {
     const options = parseInputOptionsCached(context, args);
@@ -6814,7 +6814,7 @@ function time(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/input/methods/timeframe.ts
+// ../velachart/vendor/pinets/src/namespaces/input/methods/timeframe.ts
 function timeframe(context) {
   return (...args) => {
     const options = parseInputOptionsCached(context, args);
@@ -6822,7 +6822,7 @@ function timeframe(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/input/input.index.ts
+// ../velachart/vendor/pinets/src/namespaces/input/input.index.ts
 var methods = {
   any,
   bool,
@@ -6865,35 +6865,35 @@ var Input = class {
   timeframe;
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/abs.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/abs.ts
 function abs2(context) {
   return (source2) => {
     return Math.abs(Series.from(source2).get(0));
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/acos.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/acos.ts
 function acos(context) {
   return (source2) => {
     return Math.acos(Series.from(source2).get(0));
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/asin.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/asin.ts
 function asin(context) {
   return (source2) => {
     return Math.asin(Series.from(source2).get(0));
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/atan.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/atan.ts
 function atan(context) {
   return (source2) => {
     return Math.atan(Series.from(source2).get(0));
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/avg.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/avg.ts
 function avg3(context) {
   return (...sources) => {
     const values2 = sources.map((source2) => {
@@ -6904,63 +6904,63 @@ function avg3(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/ceil.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/ceil.ts
 function ceil(context) {
   return (source2) => {
     return Math.ceil(Series.from(source2).get(0));
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/cos.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/cos.ts
 function cos(context) {
   return (source2) => {
     return Math.cos(Series.from(source2).get(0));
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/e.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/e.ts
 function e(context) {
   return () => {
     return Math.E;
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/exp.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/exp.ts
 function exp(context) {
   return (source2) => {
     return Math.exp(Series.from(source2).get(0));
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/floor.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/floor.ts
 function floor(context) {
   return (source2) => {
     return Math.floor(Series.from(source2).get(0));
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/ln.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/ln.ts
 function ln(context) {
   return (source2) => {
     return Math.log(Series.from(source2).get(0));
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/log.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/log.ts
 function log(context) {
   return (source2) => {
     return Math.log(Series.from(source2).get(0));
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/log10.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/log10.ts
 function log10(context) {
   return (source2) => {
     return Math.log10(Series.from(source2).get(0));
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/max.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/max.ts
 function max3(context) {
   return (...source2) => {
     const args = source2.map((e2) => Series.from(e2).get(0));
@@ -6968,7 +6968,7 @@ function max3(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/min.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/min.ts
 function min3(context) {
   return (...source2) => {
     const args = source2.map((e2) => Series.from(e2).get(0));
@@ -6976,7 +6976,7 @@ function min3(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/param.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/param.ts
 function param5(context) {
   return (source2, index, name) => {
     if (typeof source2 === "string") return source2;
@@ -7001,28 +7001,28 @@ function param5(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/phi.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/phi.ts
 function phi(context) {
   return () => {
     return 1.618033988749895;
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/pi.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/pi.ts
 function pi(context) {
   return () => {
     return Math.PI;
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/pow.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/pow.ts
 function pow2(context) {
   return (source2, power) => {
     return Math.pow(Series.from(source2).get(0), Series.from(power).get(0));
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/random.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/random.ts
 var MULTIPLIER = 0x5deece66dn;
 var INCREMENT = 0xbn;
 var MASK = (1n << 48n) - 1n;
@@ -7061,7 +7061,7 @@ function random(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/round.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/round.ts
 var roundHalfAwayFromZero = (x) => Number.isNaN(x) ? NaN : Math.sign(x) * Math.round(Math.abs(x));
 function round(context) {
   return (source2, precision) => {
@@ -7075,7 +7075,7 @@ function round(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/round_to_mintick.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/round_to_mintick.ts
 var HALF_TICK_TOLERANCE_NUM = 10n ** 10n - 2n;
 var HALF_TICK_TOLERANCE_DEN = 2n * 10n ** 10n;
 function decompose(value) {
@@ -7123,35 +7123,35 @@ function round_to_mintick(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/rphi.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/rphi.ts
 function rphi(context) {
   return () => {
     return 0.6180339887498948;
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/sign.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/sign.ts
 function sign(context) {
   return (source2) => {
     return Math.sign(Series.from(source2).get(0));
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/sin.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/sin.ts
 function sin(context) {
   return (source2) => {
     return Math.sin(Series.from(source2).get(0));
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/sqrt.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/sqrt.ts
 function sqrt(context) {
   return (source2) => {
     return Math.sqrt(Series.from(source2).get(0));
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/utils/assertTaLength.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/utils/assertTaLength.ts
 var MAX_TA_LENGTH = 5e3;
 function validTaLength(length, method) {
   if (!Number.isSafeInteger(length) || length < 1) return false;
@@ -7170,7 +7170,7 @@ function chargeTaMemory(context, bytes, method) {
   context.executionBudget?.chargeMemory(bytes, method);
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/utils/windows.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/utils/windows.ts
 var Ring = class _Ring {
   buf;
   head = 0;
@@ -7427,7 +7427,7 @@ var CallWindow = class {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/utils/history.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/utils/history.ts
 var MIN_KEEP = 5e3;
 var isNa4 = (v) => Number.isNaN(v);
 var SPLIT = 134217729;
@@ -7806,7 +7806,7 @@ var CarryHistory = class {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/utils/nonNaWindow.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/utils/nonNaWindow.ts
 var isNa5 = (v) => v === null || v === void 0 || typeof v === "number" && Number.isNaN(v);
 var read = (src, k) => typeof src === "function" ? src(k) : src.get(k);
 var NonNaState = class {
@@ -7916,7 +7916,7 @@ function nonNaWindow(context, key, valueAt, length, track = false, current2, gat
   return s;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/sum.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/sum.ts
 function sum3(context) {
   return (source2, length, _callId) => {
     const len = Series.from(length).get(0);
@@ -7937,14 +7937,14 @@ function sum3(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/tan.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/tan.ts
 function tan(context) {
   return (source2) => {
     return Math.tan(Series.from(source2).get(0));
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/todegrees.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/todegrees.ts
 function todegrees(context) {
   return (radians) => {
     const value = Series.from(radians).get(0);
@@ -7955,7 +7955,7 @@ function todegrees(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/toradians.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/toradians.ts
 function toradians(context) {
   return (degrees) => {
     const value = Series.from(degrees).get(0);
@@ -7966,12 +7966,12 @@ function toradians(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/__and.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/__and.ts
 function __and(_context) {
   return (a, b) => a && b;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/__eq.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/__eq.ts
 function __eq(context) {
   return (a, b) => {
     const valA = Series.from(a).get(0);
@@ -7984,7 +7984,7 @@ function __eq(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/__ge.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/__ge.ts
 function __ge(context) {
   return (a, b) => {
     const valA = Series.from(a).get(0);
@@ -7998,7 +7998,7 @@ function __ge(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/__gt.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/__gt.ts
 function __gt(context) {
   return (a, b) => {
     const valA = Series.from(a).get(0);
@@ -8012,7 +8012,7 @@ function __gt(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/__idiv.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/__idiv.ts
 function __idiv(context) {
   return (a, b) => {
     const valA = Series.from(a).get(0);
@@ -8025,7 +8025,7 @@ function __idiv(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/__le.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/__le.ts
 function __le(context) {
   return (a, b) => {
     const valA = Series.from(a).get(0);
@@ -8039,7 +8039,7 @@ function __le(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/__lt.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/__lt.ts
 function __lt(context) {
   return (a, b) => {
     const valA = Series.from(a).get(0);
@@ -8053,7 +8053,7 @@ function __lt(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/__neq.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/__neq.ts
 function __neq(context) {
   return (a, b) => {
     const valA = Series.from(a).get(0);
@@ -8066,12 +8066,12 @@ function __neq(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/methods/__or.ts
+// ../velachart/vendor/pinets/src/namespaces/math/methods/__or.ts
 function __or(_context) {
   return (a, b) => a || b;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/math/math.index.ts
+// ../velachart/vendor/pinets/src/namespaces/math/math.index.ts
 var methods2 = {
   abs: abs2,
   acos,
@@ -8164,7 +8164,7 @@ var PineMath = class {
 };
 var math_index_default = PineMath;
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/request/utils/unsupportedRequest.ts
+// ../velachart/vendor/pinets/src/namespaces/request/utils/unsupportedRequest.ts
 function unsupportedRequest(context, name) {
   const key = `__unsupportedRequest_${name}`;
   if (!context.cache[key]) {
@@ -8174,7 +8174,7 @@ function unsupportedRequest(context, name) {
   return NaN;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/request/methods/currency_rate.ts
+// ../velachart/vendor/pinets/src/namespaces/request/methods/currency_rate.ts
 function argValue(arg) {
   const v = Array.isArray(arg) && arg.length === 2 && typeof arg[1] === "string" ? arg[0] : arg;
   return v instanceof Series ? v.get(0) : v;
@@ -8188,32 +8188,32 @@ function currency_rate(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/request/methods/dividends.ts
+// ../velachart/vendor/pinets/src/namespaces/request/methods/dividends.ts
 function dividends2(context) {
   return (..._args) => unsupportedRequest(context, "dividends");
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/request/methods/earnings.ts
+// ../velachart/vendor/pinets/src/namespaces/request/methods/earnings.ts
 function earnings2(context) {
   return (..._args) => unsupportedRequest(context, "earnings");
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/request/methods/economic.ts
+// ../velachart/vendor/pinets/src/namespaces/request/methods/economic.ts
 function economic(context) {
   return (..._args) => unsupportedRequest(context, "economic");
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/request/methods/financial.ts
+// ../velachart/vendor/pinets/src/namespaces/request/methods/financial.ts
 function financial(context) {
   return (..._args) => unsupportedRequest(context, "financial");
 }
 
-// ../../home/user/velachart/vendor/pinets/src/marketData/IProvider.ts
+// ../velachart/vendor/pinets/src/marketData/IProvider.ts
 function hasFootprintData(source2) {
   return source2 != null && !Array.isArray(source2) && typeof source2.getFootprintData === "function";
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/footprint/VolumeRowObject.ts
+// ../velachart/vendor/pinets/src/namespaces/footprint/VolumeRowObject.ts
 var VolumeRowObject = class {
   downPrice;
   upPrice;
@@ -8259,7 +8259,7 @@ var VolumeRowObject = class {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/footprint/resolve.ts
+// ../velachart/vendor/pinets/src/namespaces/footprint/resolve.ts
 function resolveArg(value) {
   if (value instanceof NAHelper) return NaN;
   if (value instanceof Series) return value.get(0);
@@ -8267,7 +8267,7 @@ function resolveArg(value) {
   return value;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/footprint/FootprintObject.ts
+// ../velachart/vendor/pinets/src/namespaces/footprint/FootprintObject.ts
 var EPSILON = 1e-10;
 var VA_VOLUME_TOLERANCE = 0.01;
 var MAX_ROWS = 2e3;
@@ -8451,7 +8451,7 @@ var FootprintObject = class _FootprintObject {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/request/methods/footprint.ts
+// ../velachart/vendor/pinets/src/namespaces/request/methods/footprint.ts
 var FOOTPRINT_SIGNATURES = [["ticks_per_row"], ["ticks_per_row", "va_percent"], ["ticks_per_row", "va_percent", "imbalance_percent"]];
 var FOOTPRINT_TYPES = {
   ticks_per_row: "series",
@@ -8567,7 +8567,7 @@ function footprint(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/request/methods/param.ts
+// ../velachart/vendor/pinets/src/namespaces/request/methods/param.ts
 function param6(context) {
   return (source2, index, name) => {
     if (!context.params[name]) context.params[name] = [];
@@ -8597,12 +8597,12 @@ function param6(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/request/methods/quandl.ts
+// ../velachart/vendor/pinets/src/namespaces/request/methods/quandl.ts
 function quandl(context) {
   return (..._args) => unsupportedRequest(context, "quandl");
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/request/utils/findSecContextIdx.ts
+// ../velachart/vendor/pinets/src/namespaces/request/utils/findSecContextIdx.ts
 function findSecContextIdx(myOpenTime, myCloseTime, openTime, closeTime, lookahead2 = false, isRealtime = false) {
   for (let i2 = 0; i2 < openTime.length; i2++) {
     if (openTime[i2] <= myOpenTime && myOpenTime < closeTime[i2]) {
@@ -8618,7 +8618,7 @@ function findSecContextIdx(myOpenTime, myCloseTime, openTime, closeTime, lookahe
   return -1;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/request/utils/findLTFContextIdx.ts
+// ../velachart/vendor/pinets/src/namespaces/request/utils/findLTFContextIdx.ts
 function findLTFContextIdx(myOpenTime, myCloseTime, openTime, closeTime, lookahead2 = false, mainContextEDate, gaps = false) {
   for (let i2 = openTime.length - 1; i2 >= 0; i2--) {
     if (closeTime[i2] <= myCloseTime && openTime[i2] >= myOpenTime) {
@@ -8636,7 +8636,7 @@ function findLTFContextIdx(myOpenTime, myCloseTime, openTime, closeTime, lookahe
   return -1;
 }
 
-// node_modules/acorn/dist/acorn.mjs
+// ../velachart/node_modules/acorn/dist/acorn.mjs
 var astralIdentifierCodes = [509, 0, 227, 0, 150, 4, 294, 9, 1368, 2, 2, 1, 6, 3, 41, 2, 5, 0, 166, 1, 574, 3, 9, 9, 7, 9, 32, 4, 318, 1, 31, 4, 33, 15, 71, 10, 50, 3, 123, 2, 54, 14, 32, 10, 3, 1, 11, 3, 46, 10, 8, 0, 46, 9, 7, 2, 37, 13, 2, 9, 6, 1, 45, 0, 13, 2, 49, 13, 9, 3, 2, 11, 83, 11, 7, 0, 3, 0, 158, 11, 6, 9, 7, 3, 56, 1, 2, 6, 3, 1, 3, 2, 10, 0, 11, 1, 3, 6, 4, 4, 68, 8, 2, 0, 3, 0, 2, 3, 2, 4, 2, 0, 15, 1, 83, 17, 10, 9, 5, 0, 82, 19, 13, 9, 214, 6, 3, 8, 28, 1, 83, 16, 16, 9, 82, 12, 9, 9, 7, 19, 58, 14, 5, 9, 243, 14, 166, 9, 71, 5, 2, 1, 3, 3, 2, 0, 2, 1, 13, 9, 120, 6, 3, 6, 4, 0, 29, 9, 41, 6, 2, 3, 9, 0, 10, 10, 47, 15, 199, 7, 137, 9, 54, 7, 2, 7, 17, 9, 57, 21, 2, 13, 123, 5, 4, 0, 2, 1, 2, 6, 2, 0, 9, 9, 49, 4, 2, 1, 2, 4, 9, 9, 55, 9, 7, 0, 259, 3, 10, 1, 2, 0, 49, 6, 4, 4, 14, 10, 5350, 0, 7, 14, 11465, 27, 2343, 9, 87, 9, 39, 4, 60, 6, 26, 9, 535, 9, 470, 0, 2, 54, 8, 3, 82, 0, 12, 1, 19628, 1, 4178, 9, 519, 45, 3, 22, 481, 1, 61, 4, 4, 5, 9, 7, 3, 6, 31, 3, 149, 2, 12, 2, 9, 1, 3, 0, 33, 1, 1357, 49, 513, 54, 5, 49, 9, 0, 15, 0, 23, 4, 2, 14, 1361, 6, 2, 16, 3, 6, 2, 1, 2, 4, 101, 0, 161, 6, 10, 9, 357, 0, 62, 13, 499, 13, 245, 1, 2, 9, 233, 0, 3, 0, 8, 1, 6, 0, 475, 6, 110, 6, 6, 9, 4759, 9, 787719, 239];
 var astralIdentifierStartCodes = [0, 11, 2, 25, 2, 18, 2, 1, 2, 14, 3, 13, 35, 122, 70, 52, 268, 28, 4, 48, 48, 31, 14, 29, 6, 37, 11, 29, 3, 35, 5, 7, 2, 4, 43, 157, 19, 35, 5, 35, 5, 39, 9, 51, 13, 10, 2, 14, 2, 6, 2, 1, 2, 10, 2, 14, 2, 6, 2, 1, 4, 51, 13, 310, 10, 21, 11, 7, 25, 5, 2, 41, 2, 13, 65, 5, 3, 0, 2, 43, 2, 1, 4, 0, 3, 22, 11, 22, 10, 30, 66, 18, 2, 1, 11, 21, 11, 25, 7, 25, 39, 55, 7, 1, 65, 0, 16, 3, 2, 2, 2, 28, 43, 28, 4, 28, 36, 7, 2, 27, 28, 53, 11, 21, 11, 18, 14, 17, 111, 72, 56, 50, 14, 50, 14, 35, 39, 27, 10, 22, 251, 41, 7, 1, 17, 5, 18, 21, 18, 28, 11, 0, 9, 21, 43, 17, 47, 20, 28, 22, 13, 52, 58, 1, 3, 0, 14, 44, 33, 24, 27, 35, 30, 0, 3, 0, 9, 34, 4, 0, 13, 47, 15, 3, 22, 0, 2, 0, 36, 17, 2, 24, 20, 1, 64, 6, 2, 0, 2, 3, 2, 14, 2, 9, 8, 46, 39, 7, 3, 1, 3, 21, 2, 6, 2, 1, 2, 4, 4, 0, 19, 0, 13, 4, 31, 9, 2, 0, 3, 0, 2, 37, 2, 0, 26, 0, 2, 0, 45, 52, 19, 3, 21, 2, 31, 47, 21, 1, 2, 0, 185, 46, 42, 3, 37, 47, 21, 0, 60, 42, 14, 0, 72, 26, 38, 6, 186, 43, 117, 63, 32, 7, 3, 0, 3, 7, 2, 1, 2, 23, 16, 0, 2, 0, 95, 7, 3, 38, 17, 0, 2, 0, 29, 0, 11, 39, 8, 0, 22, 0, 12, 45, 20, 0, 19, 72, 18, 0, 182, 32, 32, 8, 2, 36, 18, 0, 50, 29, 113, 6, 2, 1, 2, 37, 22, 0, 26, 5, 2, 1, 2, 31, 15, 0, 24, 43, 22, 0, 239, 18, 16, 0, 2, 12, 2, 33, 125, 0, 80, 921, 103, 111, 6, 206, 13, 310, 2314, 96, 16, 1071, 18, 5, 26, 3994, 6, 582, 6842, 29, 1763, 568, 8, 30, 18, 78, 18, 29, 19, 47, 17, 3, 32, 20, 6, 18, 433, 44, 212, 63, 33, 24, 3, 24, 45, 74, 6, 0, 67, 12, 65, 1, 2, 0, 15, 4, 10, 7386, 37, 33, 96, 114, 14, 913, 15, 50, 7710, 3, 2, 6, 2, 1, 2, 296, 10, 0, 30, 2, 3, 0, 15, 4, 8, 395, 2309, 106, 6, 12, 4, 8, 8, 9, 5991, 84, 2, 70, 2, 1, 3, 0, 3, 1, 3, 3, 2, 11, 2, 0, 2, 6, 2, 64, 2, 3, 3, 7, 2, 6, 2, 27, 2, 3, 2, 4, 2, 0, 4, 6, 2, 340, 2, 24, 2, 24, 2, 30, 2, 24, 2, 30, 2, 24, 2, 30, 2, 24, 2, 30, 2, 24, 2, 7, 1845, 129, 15, 6, 55, 50, 49, 61, 147, 44, 11, 6, 17, 0, 322, 29, 19, 43, 485, 27, 229, 29, 3, 0, 208, 30, 2, 2, 2, 1, 2, 6, 3, 4, 10, 1, 225, 6, 2, 3, 2, 1, 2, 14, 2, 196, 60, 67, 8, 0, 1205, 3, 2, 26, 2, 1, 2, 0, 3, 0, 2, 9, 2, 3, 2, 0, 2, 0, 7, 0, 5, 0, 2, 0, 2, 0, 2, 2, 2, 1, 2, 0, 3, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 1, 2, 0, 3, 3, 2, 6, 2, 3, 2, 3, 2, 0, 2, 9, 2, 16, 6, 2, 2, 4, 2, 16, 4421, 42719, 33, 4382, 2, 5773, 3, 7472, 16, 621, 2467, 541, 1507, 4938, 6, 8489, 39815, 11327];
 var nonASCIIidentifierChars = "\u200C\u200D\xB7\u0300-\u036F\u0387\u0483-\u0487\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7-\u05C9\u0610-\u061A\u064B-\u0669\u0670\u06D6-\u06DC\u06DF-\u06E4\u06E7\u06E8\u06EA-\u06ED\u06F0-\u06F9\u0711\u0730-\u074A\u07A6-\u07B0\u07C0-\u07C9\u07EB-\u07F3\u07FD\u0816-\u0819\u081B-\u0823\u0825-\u0827\u0829-\u082D\u0859-\u085B\u0897-\u089F\u08CA-\u08E1\u08E3-\u0903\u093A-\u093C\u093E-\u094F\u0951-\u0957\u0962\u0963\u0966-\u096F\u0981-\u0983\u09BC\u09BE-\u09C4\u09C7\u09C8\u09CB-\u09CD\u09D7\u09E2\u09E3\u09E6-\u09EF\u09FE\u0A01-\u0A03\u0A3C\u0A3E-\u0A42\u0A47\u0A48\u0A4B-\u0A4D\u0A51\u0A66-\u0A71\u0A75\u0A81-\u0A83\u0ABC\u0ABE-\u0AC5\u0AC7-\u0AC9\u0ACB-\u0ACD\u0AE2\u0AE3\u0AE6-\u0AEF\u0AFA-\u0AFF\u0B01-\u0B03\u0B3C\u0B3E-\u0B44\u0B47\u0B48\u0B4B-\u0B4D\u0B53-\u0B57\u0B62\u0B63\u0B66-\u0B6F\u0B82\u0BBE-\u0BC2\u0BC6-\u0BC8\u0BCA-\u0BCD\u0BD7\u0BE6-\u0BEF\u0C00-\u0C04\u0C3C\u0C3E-\u0C44\u0C46-\u0C48\u0C4A-\u0C4D\u0C55\u0C56\u0C62\u0C63\u0C66-\u0C6F\u0C81-\u0C83\u0CBC\u0CBE-\u0CC4\u0CC6-\u0CC8\u0CCA-\u0CCD\u0CD5\u0CD6\u0CE2\u0CE3\u0CE6-\u0CEF\u0CF3\u0D00-\u0D03\u0D3B\u0D3C\u0D3E-\u0D44\u0D46-\u0D48\u0D4A-\u0D4D\u0D57\u0D62\u0D63\u0D66-\u0D6F\u0D81-\u0D83\u0DCA\u0DCF-\u0DD4\u0DD6\u0DD8-\u0DDF\u0DE6-\u0DEF\u0DF2\u0DF3\u0E31\u0E34-\u0E3A\u0E47-\u0E4E\u0E50-\u0E59\u0EB1\u0EB4-\u0EBC\u0EC8-\u0ECE\u0ED0-\u0ED9\u0F18\u0F19\u0F20-\u0F29\u0F35\u0F37\u0F39\u0F3E\u0F3F\u0F71-\u0F84\u0F86\u0F87\u0F8D-\u0F97\u0F99-\u0FBC\u0FC6\u102B-\u103E\u1040-\u1049\u1056-\u1059\u105E-\u1060\u1062-\u1064\u1067-\u106D\u1071-\u1074\u1082-\u108D\u108F-\u109D\u135D-\u135F\u1369-\u1371\u1712-\u1715\u1732-\u1734\u1752\u1753\u1772\u1773\u17B4-\u17D3\u17DD\u17E0-\u17E9\u180B-\u180D\u180F-\u1819\u18A9\u1920-\u192B\u1930-\u193B\u1946-\u194F\u19D0-\u19DA\u1A17-\u1A1B\u1A55-\u1A5E\u1A60-\u1A7C\u1A7F-\u1A89\u1A90-\u1A99\u1AB0-\u1ABD\u1ABF-\u1AF0\u1B00-\u1B04\u1B34-\u1B44\u1B50-\u1B59\u1B6B-\u1B73\u1B80-\u1B82\u1BA1-\u1BAD\u1BB0-\u1BB9\u1BE6-\u1BF3\u1C24-\u1C37\u1C40-\u1C49\u1C50-\u1C59\u1CD0-\u1CD2\u1CD4-\u1CE8\u1CED\u1CF4\u1CF7-\u1CF9\u1DC0-\u1DFF\u200C\u200D\u203F\u2040\u2054\u20D0-\u20DC\u20E1\u20E5-\u20F0\u2CEF-\u2CF1\u2D7F\u2DE0-\u2DFF\u302A-\u302F\u3099\u309A\u30FB\uA620-\uA629\uA66F\uA674-\uA67D\uA69E\uA69F\uA6F0\uA6F1\uA802\uA806\uA80B\uA823-\uA827\uA82C\uA880\uA881\uA8B4-\uA8C5\uA8D0-\uA8D9\uA8E0-\uA8F1\uA8FF-\uA909\uA926-\uA92D\uA947-\uA953\uA980-\uA983\uA9B3-\uA9C0\uA9D0-\uA9D9\uA9E5\uA9F0-\uA9F9\uAA29-\uAA36\uAA43\uAA4C\uAA4D\uAA50-\uAA59\uAA7B-\uAA7D\uAAB0\uAAB2-\uAAB4\uAAB7\uAAB8\uAABE\uAABF\uAAC1\uAAEB-\uAAEF\uAAF5\uAAF6\uABE3-\uABEA\uABEC\uABED\uABF0-\uABF9\uFB1E\uFE00-\uFE0F\uFE20-\uFE2F\uFE33\uFE34\uFE4D-\uFE4F\uFF10-\uFF19\uFF3F\uFF65";
@@ -14393,7 +14393,7 @@ function parse3(input, options) {
   return Parser.parse(input, options);
 }
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/analysis/ClosedWorldVerifier.ts
+// ../velachart/vendor/pinets/src/transpiler/analysis/ClosedWorldVerifier.ts
 var SAFE_FREE_IDENTIFIERS = /* @__PURE__ */ new Set(["undefined", "NaN", "Infinity"]);
 var DENIED_PROPERTY_NAMES = /* @__PURE__ */ new Set([
   // Prototype-chain escapes → Function constructor, defineProperty, etc.
@@ -14584,7 +14584,7 @@ function verifyClosedWorld(ast) {
   verifyNode(ast, null, null, root, scopeByNode, /* @__PURE__ */ new Set());
 }
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/analysis/CompilerBudget.ts
+// ../velachart/vendor/pinets/src/transpiler/analysis/CompilerBudget.ts
 var MAX_COMPILER_SOURCE_CODE_UNITS = 262144;
 var MAX_COMPILER_SOURCE_BYTES = 524288;
 var MAX_COMPILER_LINES = 1e4;
@@ -14724,7 +14724,7 @@ function assertCompilerElapsed(startedAt) {
   if (Date.now() - startedAt > MAX_COMPILER_ELAPSED_MS) exceeded("elapsed time");
 }
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/analysis/VerifiedArtifact.ts
+// ../velachart/vendor/pinets/src/transpiler/analysis/VerifiedArtifact.ts
 var compiledArtifacts = /* @__PURE__ */ new WeakMap();
 var verifiedArtifacts = /* @__PURE__ */ new WeakSet();
 function compile(code, kind) {
@@ -14769,7 +14769,7 @@ function compileTrustedJavaScript(code) {
   return compile(code, "trustedJavaScript");
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/request/utils/runSecondary.ts
+// ../velachart/vendor/pinets/src/namespaces/request/utils/runSecondary.ts
 async function runSecondary(context, pineTS, expressionName) {
   const exprNameStr = typeof expressionName === "string" ? expressionName : "";
   const sliceKey = exprNameStr.match(/p\d+$/)?.[0] ?? exprNameStr;
@@ -14779,7 +14779,7 @@ async function runSecondary(context, pineTS, expressionName) {
   return pineTS.runPretranspiled(compiled, context.inputs, void 0, { sourceMode });
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/request/methods/security.ts
+// ../velachart/vendor/pinets/src/namespaces/request/methods/security.ts
 var SECURITY_SIGNATURES = [
   ["symbol", "timeframe", "expression"],
   ["symbol", "timeframe", "expression", "gaps"],
@@ -14964,7 +14964,7 @@ function security(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/request/methods/security_lower_tf.ts
+// ../velachart/vendor/pinets/src/namespaces/request/methods/security_lower_tf.ts
 var SECURITY_LOWER_TF_SIGNATURES = [
   ["symbol", "timeframe", "expression"],
   ["symbol", "timeframe", "expression", "ignore_invalid_symbol"],
@@ -15276,17 +15276,17 @@ function security_lower_tf(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/request/methods/seed.ts
+// ../velachart/vendor/pinets/src/namespaces/request/methods/seed.ts
 function seed(context) {
   return (..._args) => unsupportedRequest(context, "seed");
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/request/methods/splits.ts
+// ../velachart/vendor/pinets/src/namespaces/request/methods/splits.ts
 function splits2(context) {
   return (..._args) => unsupportedRequest(context, "splits");
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/request/request.index.ts
+// ../velachart/vendor/pinets/src/namespaces/request/request.index.ts
 var methods3 = {
   currency_rate,
   dividends: dividends2,
@@ -15324,7 +15324,7 @@ var PineRequest = class {
   splits;
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/accdist.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/accdist.ts
 function accdist(context) {
   return (_callId) => {
     if (!context.taState) context.taState = {};
@@ -15364,7 +15364,7 @@ function accdist(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/alma.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/alma.ts
 function alma(context) {
   return (source2, _period, _offset, _sigma, ...rest) => {
     const _callId = typeof rest[rest.length - 1] === "string" ? rest.pop() : void 0;
@@ -15419,7 +15419,7 @@ function alma(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/atr.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/atr.ts
 function atr(context) {
   return (_period, _callId) => {
     const period = Series.from(_period).get(0);
@@ -15484,7 +15484,7 @@ function atr(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/barssince.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/barssince.ts
 function barssince(context) {
   return (condition, _callId) => {
     if (!context.taState) context.taState = {};
@@ -15522,7 +15522,7 @@ function barssince(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/bb.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/bb.ts
 function bb(context) {
   return (source2, _length, _mult, _callId) => {
     const length = Series.from(_length).get(0);
@@ -15547,7 +15547,7 @@ function bb(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/bbw.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/bbw.ts
 function bbw(context) {
   return (source2, _length, _mult, _callId) => {
     const length = Series.from(_length).get(0);
@@ -15577,7 +15577,7 @@ function bbw(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/cci.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/cci.ts
 function cci(context) {
   return (source2, _length, _callId) => {
     const length = Series.from(_length).get(0);
@@ -15607,7 +15607,7 @@ function cci(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/change.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/change.ts
 function change(context) {
   return (source2, _length = 1, _callId) => {
     if (typeof _length === "string") {
@@ -15633,7 +15633,7 @@ function change(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/cmo.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/cmo.ts
 var NO_SOURCE = { get: () => NaN };
 function cmo(context) {
   return (source2, _length, _callId) => {
@@ -15663,7 +15663,7 @@ function cmo(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/cog.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/cog.ts
 function cog(context) {
   return (source2, _length, _callId) => {
     const length = Series.from(_length).get(0);
@@ -15698,7 +15698,7 @@ function cog(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/correlation.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/correlation.ts
 function correlation(context) {
   return (source1, source2, _length, _callId) => {
     const length = Series.from(_length).get(0);
@@ -15727,7 +15727,7 @@ function correlation(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/utils/naAware.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/utils/naAware.ts
 function barState(context, key, init) {
   if (!key) return void 0;
   if (!context.taState) context.taState = {};
@@ -15796,7 +15796,7 @@ function crossPair(context, key, s1, s2) {
   return [a0, b0, a1, b1];
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/cross.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/cross.ts
 function cross(context) {
   return (source1, source2, _callId) => {
     const [current1, current2, prev1, prev2] = crossPair(context, _callId, Series.from(source1), Series.from(source2));
@@ -15807,7 +15807,7 @@ function cross(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/crossover.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/crossover.ts
 function crossover(context) {
   return (source1, source2, _callId) => {
     const [current1, current2, prev1, prev2] = crossPair(context, _callId, Series.from(source1), Series.from(source2));
@@ -15815,7 +15815,7 @@ function crossover(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/crossunder.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/crossunder.ts
 function crossunder(context) {
   return (source1, source2, _callId) => {
     const [current1, current2, prev1, prev2] = crossPair(context, _callId, Series.from(source1), Series.from(source2));
@@ -15823,7 +15823,7 @@ function crossunder(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/cum.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/cum.ts
 function cum(context) {
   return (source2, _callId) => {
     if (!context.taState) context.taState = {};
@@ -15855,7 +15855,7 @@ function cum(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/dev.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/dev.ts
 function dev(context) {
   return (source2, _length, _callId) => {
     const length = Series.from(_length).get(0);
@@ -15880,7 +15880,7 @@ function dev(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/dmi.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/dmi.ts
 function dmi(context) {
   return (_diLength, _adxSmoothing, _callId) => {
     const diLength = Series.from(_diLength).get(0);
@@ -16010,7 +16010,7 @@ function dmi(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/ema.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/ema.ts
 function ema(context) {
   return (source2, _period, _callId) => {
     const period = Series.from(_period).get(0);
@@ -16064,7 +16064,7 @@ function ema(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/falling.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/falling.ts
 function falling(context) {
   return (source2, _length, _callId) => {
     const length = Series.from(_length).get(0);
@@ -16073,7 +16073,7 @@ function falling(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/highest.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/highest.ts
 function highest(context) {
   return (source2, _length, _callId) => {
     if (typeof _length === "string" && _callId === void 0) {
@@ -16088,7 +16088,7 @@ function highest(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/utils/extremeBars.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/utils/extremeBars.ts
 var nanLike = (v) => v === void 0 || isNaN(v);
 function extremeBarsOffset(context, key, series, length, max5) {
   if (!validTaLength(length, "ta.extremebars")) return NaN;
@@ -16116,7 +16116,7 @@ function extremeBarsScan(series, length, max5, idx, budget) {
   return idx < length - 1 || n === 0 ? NaN : bestOffset;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/highestbars.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/highestbars.ts
 function highestbars(context) {
   return (source2, _length, _callId) => {
     if (typeof _length === "string" && _callId === void 0) {
@@ -16131,7 +16131,7 @@ function highestbars(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/hma.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/hma.ts
 function hma(context) {
   return (source2, _period, _callId) => {
     const period = Series.from(_period).get(0);
@@ -16169,7 +16169,7 @@ function hma(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/iii.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/iii.ts
 function iii(context) {
   return (_callId) => {
     const close2 = context.get(context.data.close, 0);
@@ -16188,7 +16188,7 @@ function iii(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/kc.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/kc.ts
 function kc(context) {
   return (source2, _length, _mult, _useTrueRange, _callId) => {
     const length = Series.from(_length).get(0);
@@ -16273,7 +16273,7 @@ function kc(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/kcw.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/kcw.ts
 function kcw(context) {
   return (source2, _length, _mult, _useTrueRange, _callId) => {
     const length = Series.from(_length).get(0);
@@ -16360,7 +16360,7 @@ function kcw(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/utils/barRing.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/utils/barRing.ts
 var BarRing = class {
   constructor(length) {
     this.length = length;
@@ -16469,7 +16469,7 @@ var LinregCall = class {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/linreg.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/linreg.ts
 function linreg(context) {
   return (source2, _length, _offset, _callId) => {
     const length = Series.from(_length).get(0);
@@ -16499,7 +16499,7 @@ function linreg(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/lowest.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/lowest.ts
 function lowest(context) {
   return (source2, _length, _callId) => {
     if (typeof _length === "string" && _callId === void 0) {
@@ -16514,7 +16514,7 @@ function lowest(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/lowestbars.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/lowestbars.ts
 function lowestbars(context) {
   return (source2, _length, _callId) => {
     if (typeof _length === "string" && _callId === void 0) {
@@ -16529,7 +16529,7 @@ function lowestbars(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/macd.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/macd.ts
 function macd(context) {
   return (source2, _fastLength, _slowLength, _signalLength, _callId) => {
     const fastLength = Series.from(_fastLength).get(0);
@@ -16557,7 +16557,7 @@ function macd(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/max.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/max.ts
 function max4(context) {
   return (source2, _callId) => {
     if (!context.taState) context.taState = {};
@@ -16592,7 +16592,7 @@ function max4(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/median.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/median.ts
 function median3(context) {
   return (source2, _length, _callId) => {
     const length = Series.from(_length).get(0);
@@ -16605,7 +16605,7 @@ function median3(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/mfi.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/mfi.ts
 var NO_SOURCE2 = { get: () => NaN };
 function mfi(context) {
   return (source2, _length, _callId) => {
@@ -16641,7 +16641,7 @@ function mfi(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/min.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/min.ts
 function min4(context) {
   return (source2, _callId) => {
     if (!context.taState) context.taState = {};
@@ -16676,7 +16676,7 @@ function min4(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/mode.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/mode.ts
 function mode3(context) {
   return (source2, _length, _callId) => {
     const length = Series.from(_length).get(0);
@@ -16686,7 +16686,7 @@ function mode3(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/mom.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/mom.ts
 function mom(context) {
   return (source2, _length, _callId) => {
     const length = Series.from(_length).get(0);
@@ -16694,7 +16694,7 @@ function mom(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/nvi.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/nvi.ts
 function nvi(context) {
   return (_callId) => {
     if (!context.taState) context.taState = {};
@@ -16736,7 +16736,7 @@ function nvi(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/obv.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/obv.ts
 function obv(context) {
   return () => {
     if (!context.taState) context.taState = {};
@@ -16776,7 +16776,7 @@ function obv(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/param.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/param.ts
 function param7(context) {
   return (source2, index, name) => {
     if (source2 instanceof Series) {
@@ -16799,7 +16799,7 @@ function param7(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/utils/percentileArray.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/utils/percentileArray.ts
 var isNa6 = (v) => Number.isNaN(v);
 var PercentileArray = class {
   constructor(budget) {
@@ -16938,7 +16938,7 @@ function linearInterpolation(a, percentage) {
   return a[lo] + (index - lo) * (a[lo + 1] - a[lo]);
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/percentile_linear_interpolation.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/percentile_linear_interpolation.ts
 function percentile_linear_interpolation2(context) {
   return (source2, _length, _percentage, _callId) => {
     const length = Series.from(_length).get(0);
@@ -16956,7 +16956,7 @@ function percentile_linear_interpolation2(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/percentile_nearest_rank.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/percentile_nearest_rank.ts
 function percentile_nearest_rank2(context) {
   return (source2, _length, _percentage, _callId) => {
     const length = Series.from(_length).get(0);
@@ -16974,7 +16974,7 @@ function percentile_nearest_rank2(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/percentrank.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/percentrank.ts
 var isNa7 = (v) => v === null || v === void 0 || Number.isNaN(v);
 function percentrank2(context) {
   return (source2, _length, _callId) => {
@@ -17006,7 +17006,7 @@ function percentrank2(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/utils/pivotWindow.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/utils/pivotWindow.ts
 function pivotAt(source2, i2, leftbars, rightbars, high, budget) {
   assertTaLength(leftbars + rightbars + 1, "ta.pivot");
   const c = i2 - rightbars;
@@ -17033,7 +17033,7 @@ function pivot(context, key, source2, leftbars, rightbars, high) {
   return bar === context.idx - rightbars ? high ? win.max() : win.min() : NaN;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/pivothigh.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/pivothigh.ts
 function pivothigh(context) {
   return (source2, _leftbars, _rightbars, _callId) => {
     if (typeof _rightbars === "string") {
@@ -17048,7 +17048,7 @@ function pivothigh(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/pivotlow.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/pivotlow.ts
 function pivotlow(context) {
   return (source2, _leftbars, _rightbars, _callId) => {
     if (typeof _rightbars === "string") {
@@ -17063,7 +17063,7 @@ function pivotlow(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/pivot_point_levels.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/pivot_point_levels.ts
 var TYPES = ["Traditional", "Fibonacci", "Woodie", "Classic", "DM", "Camarilla"];
 function levelsOf(type, { high: h, low: l, close: c }, open) {
   const range4 = h - l;
@@ -17147,7 +17147,7 @@ function pivot_point_levels(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/pvi.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/pvi.ts
 function pvi(context) {
   return (_callId) => {
     if (!context.taState) context.taState = {};
@@ -17189,7 +17189,7 @@ function pvi(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/pvt.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/pvt.ts
 function pvt(context) {
   return (_callId) => {
     if (!context.taState) context.taState = {};
@@ -17224,7 +17224,7 @@ function pvt(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/range.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/range.ts
 function range2(context) {
   return (source2, _length, _callId) => {
     const length = Series.from(_length).get(0);
@@ -17237,7 +17237,7 @@ function range2(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/rci.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/rci.ts
 var RankRing = class {
   constructor(length) {
     this.length = length;
@@ -17327,7 +17327,7 @@ function rci(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/rising.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/rising.ts
 function rising(context) {
   return (source2, _length, _callId) => {
     const length = Series.from(_length).get(0);
@@ -17336,7 +17336,7 @@ function rising(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/rma.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/rma.ts
 function rma(context) {
   return (source2, _period, _callId) => {
     const period = Series.from(_period).get(0);
@@ -17393,7 +17393,7 @@ function rma(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/roc.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/roc.ts
 function roc(context) {
   return (source2, _length, _callId) => {
     const length = Series.from(_length).get(0);
@@ -17412,7 +17412,7 @@ function roc(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/rsi.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/rsi.ts
 function rsi(context) {
   return (source2, _period, _callId) => {
     const period = Series.from(_period).get(0);
@@ -17495,7 +17495,7 @@ function rsi(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/sar.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/sar.ts
 function sar(context) {
   return (_start, _inc, _max, _callId) => {
     const start = Series.from(_start).get(0);
@@ -17623,7 +17623,7 @@ function sar(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/sma.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/sma.ts
 function sma(context) {
   return (source2, _period, _callId) => {
     const period = Series.from(_period).get(0);
@@ -17634,7 +17634,7 @@ function sma(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/stdev.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/stdev.ts
 function stdev2(context) {
   return (source2, _length, ...rest) => {
     const _callId = typeof rest[rest.length - 1] === "string" ? rest.pop() : void 0;
@@ -17654,7 +17654,7 @@ function stdev2(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/stoch.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/stoch.ts
 var StochState = class {
   lastIdx = -1;
   // the value of the previous call (committed) and of this one
@@ -17699,7 +17699,7 @@ function stoch(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/supertrend.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/supertrend.ts
 function supertrend(context) {
   return (_factor, _atrPeriod, _callId) => {
     const atrPeriod = Series.from(_atrPeriod).get(0);
@@ -17798,7 +17798,7 @@ function supertrend(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/swma.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/swma.ts
 function swma(context) {
   return (source2, _callId) => {
     const period = 4;
@@ -17823,7 +17823,7 @@ function swma(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/tr.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/tr.ts
 function tr(context) {
   return (handle_na, _callId) => {
     let handleNa = false;
@@ -17843,7 +17843,7 @@ function tr(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/tsi.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/tsi.ts
 function tsi(context) {
   return (source2, _shortLength, _longLength, _callId) => {
     const shortLength = Series.from(_shortLength).get(0);
@@ -17997,7 +17997,7 @@ function tsi(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/valuewhen.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/valuewhen.ts
 function valuewhen(context) {
   return (condition, source2, _occurrence, _callId) => {
     if (!context.taState) context.taState = {};
@@ -18047,7 +18047,7 @@ function valuewhen(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/variance.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/variance.ts
 function variance2(context) {
   return (source2, _length, ...rest) => {
     const _callId = typeof rest[rest.length - 1] === "string" ? rest.pop() : void 0;
@@ -18072,7 +18072,7 @@ function variance2(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/vwap.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/vwap.ts
 function vwap(context) {
   return (...args) => {
     const _callId = typeof args[args.length - 1] === "string" ? args.pop() : void 0;
@@ -18158,7 +18158,7 @@ function vwap(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/vwma.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/vwma.ts
 function vwma(context) {
   return (source2, _period, _callId) => {
     const period = Series.from(_period).get(0);
@@ -18172,7 +18172,7 @@ function vwma(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/wad.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/wad.ts
 function wad(context) {
   return (_callId) => {
     if (!context.taState) context.taState = {};
@@ -18218,7 +18218,7 @@ function wad(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/wma.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/wma.ts
 var fillForward = (x, prev) => Number.isNaN(x) ? prev : x;
 var isNa8 = (v) => v === null || v === void 0 || Number.isNaN(v);
 var WmaState = class {
@@ -18251,7 +18251,7 @@ function wma(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/wpr.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/wpr.ts
 function wpr(context) {
   return (_length, _callId) => {
     const length = Series.from(_length).get(0);
@@ -18277,7 +18277,7 @@ function wpr(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/methods/wvad.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/methods/wvad.ts
 function wvad(context) {
   return (_callId) => {
     const close2 = context.get(context.data.close, 0);
@@ -18297,7 +18297,7 @@ function wvad(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/lengthPolicy.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/lengthPolicy.ts
 var LENGTH_ARGS = {
   alma: [1],
   atr: [0],
@@ -18373,7 +18373,7 @@ function wrapTaLengthPolicy(name, method) {
   });
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/ta/ta.index.ts
+// ../velachart/vendor/pinets/src/namespaces/ta/ta.index.ts
 var methods4 = {
   accdist,
   alma,
@@ -18523,7 +18523,7 @@ var TechnicalAnalysis = class {
 };
 var ta_index_default = TechnicalAnalysis;
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/utils.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/utils.ts
 var STRATEGY_PARAMS = [
   "title",
   "shorttitle",
@@ -20728,7 +20728,7 @@ function restoreStrategyState(strategy, snapshot) {
   }
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/any.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/any.ts
 function any2(context) {
   return (...args) => {
     const options = parseStrategyOptions(args);
@@ -20743,7 +20743,7 @@ function any2(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/validation.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/validation.ts
 function checkOrderQty(fn, qty) {
   if (typeof qty === "number" && qty < 0) {
     throw new PineRuntimeError(`Invalid \`qty\` value (${qty}) in the \`${fn}()\` call. Use a positive number less or equal to 1000000000000.`, fn);
@@ -20781,7 +20781,7 @@ function checkExitLegs(parsed) {
   );
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/order.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/order.ts
 var ORDER_SIGNATURES = [
   ["id", "direction", "qty", "limit", "stop", "oca_name", "oca_type", "comment", "alert_message", "disable_alert"]
 ];
@@ -20866,14 +20866,14 @@ function order2(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/param.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/param.ts
 function param8(context) {
   return (source2, index) => {
     return Series.from(source2).get(index || 0);
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/opentrades.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/opentrades.ts
 function opentrades(context) {
   return () => {
     const list2 = openTradeList(context);
@@ -20975,7 +20975,7 @@ function opentrades(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/closedtrades.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/closedtrades.ts
 var LISTED_CLOSED_TRADES = 9e3;
 function closedtrades(context) {
   return () => {
@@ -21041,21 +21041,21 @@ function closedtrades(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/netprofit.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/netprofit.ts
 function netprofit(context) {
   return () => {
     return context.strategy?.netprofit ?? 0;
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/position_size.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/position_size.ts
 function position_size(context) {
   return () => {
     return context.strategy?.position_size ?? 0;
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/position_avg_price.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/position_avg_price.ts
 function position_avg_price(context) {
   return () => {
     const s = context.strategy;
@@ -21064,44 +21064,44 @@ function position_avg_price(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/equity.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/equity.ts
 function equity(context) {
   return () => {
     return context.strategy?.equity ?? context.strategy?.config?.initial_capital ?? 1e4;
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/long.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/long.ts
 function long(context) {
   return () => "long";
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/short.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/short.ts
 function short(context) {
   return () => "short";
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/cash.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/cash.ts
 function cash(context) {
   return () => "cash";
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/percent_of_equity.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/percent_of_equity.ts
 function percent_of_equity(context) {
   return () => "percent_of_equity";
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/fixed.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/fixed.ts
 function fixed(context) {
   return () => "fixed";
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/openprofit.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/openprofit.ts
 function openprofit(context) {
   return () => context.strategy?.openprofit ?? 0;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/openprofit_percent.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/openprofit_percent.ts
 function openprofit_percent(context) {
   return () => {
     const s = context.strategy;
@@ -21112,7 +21112,7 @@ function openprofit_percent(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/netprofit_percent.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/netprofit_percent.ts
 function netprofit_percent(context) {
   return () => {
     const s = context.strategy;
@@ -21121,12 +21121,12 @@ function netprofit_percent(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/grossprofit.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/grossprofit.ts
 function grossprofit(context) {
   return () => context.strategy?.grossprofit ?? 0;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/grossprofit_percent.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/grossprofit_percent.ts
 function grossprofit_percent(context) {
   return () => {
     const s = context.strategy;
@@ -21135,12 +21135,12 @@ function grossprofit_percent(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/grossloss.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/grossloss.ts
 function grossloss(context) {
   return () => context.strategy?.grossloss ?? 0;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/grossloss_percent.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/grossloss_percent.ts
 function grossloss_percent(context) {
   return () => {
     const s = context.strategy;
@@ -21149,22 +21149,22 @@ function grossloss_percent(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/wintrades.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/wintrades.ts
 function wintrades(context) {
   return () => context.strategy?.wintrades ?? 0;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/losstrades.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/losstrades.ts
 function losstrades(context) {
   return () => context.strategy?.losstrades ?? 0;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/eventrades.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/eventrades.ts
 function eventrades(context) {
   return () => context.strategy?.eventrades ?? 0;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/avg_trade.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/avg_trade.ts
 function avg_trade(context) {
   return () => {
     const s = context.strategy;
@@ -21173,7 +21173,7 @@ function avg_trade(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/avg_trade_percent.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/avg_trade_percent.ts
 function avg_trade_percent(context) {
   return () => {
     const s = context.strategy;
@@ -21188,7 +21188,7 @@ function avg_trade_percent(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/avg_winning_trade.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/avg_winning_trade.ts
 function avg_winning_trade(context) {
   return () => {
     const s = context.strategy;
@@ -21197,7 +21197,7 @@ function avg_winning_trade(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/avg_winning_trade_percent.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/avg_winning_trade_percent.ts
 function avg_winning_trade_percent(context) {
   return () => {
     const s = context.strategy;
@@ -21214,7 +21214,7 @@ function avg_winning_trade_percent(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/avg_losing_trade.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/avg_losing_trade.ts
 function avg_losing_trade(context) {
   return () => {
     const s = context.strategy;
@@ -21223,7 +21223,7 @@ function avg_losing_trade(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/avg_losing_trade_percent.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/avg_losing_trade_percent.ts
 function avg_losing_trade_percent(context) {
   return () => {
     const s = context.strategy;
@@ -21240,12 +21240,12 @@ function avg_losing_trade_percent(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/max_drawdown.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/max_drawdown.ts
 function max_drawdown(context) {
   return () => context.strategy?.max_drawdown ?? 0;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/max_drawdown_percent.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/max_drawdown_percent.ts
 function max_drawdown_percent(context) {
   return () => {
     const s = context.strategy;
@@ -21254,12 +21254,12 @@ function max_drawdown_percent(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/max_runup.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/max_runup.ts
 function max_runup(context) {
   return () => context.strategy?.max_runup ?? 0;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/max_runup_percent.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/max_runup_percent.ts
 function max_runup_percent(context) {
   return () => {
     const s = context.strategy;
@@ -21268,37 +21268,37 @@ function max_runup_percent(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/max_contracts_held_all.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/max_contracts_held_all.ts
 function max_contracts_held_all(context) {
   return () => context.strategy?.max_contracts_held_all ?? 0;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/max_contracts_held_long.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/max_contracts_held_long.ts
 function max_contracts_held_long(context) {
   return () => context.strategy?.max_contracts_held_long ?? 0;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/max_contracts_held_short.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/max_contracts_held_short.ts
 function max_contracts_held_short(context) {
   return () => context.strategy?.max_contracts_held_short ?? 0;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/position_entry_name.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/position_entry_name.ts
 function position_entry_name(context) {
   return () => context.strategy?.position_entry_name ?? "";
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/initial_capital.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/initial_capital.ts
 function initial_capital(context) {
   return () => context.strategy?.initial_capital ?? 0;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/account_currency.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/account_currency.ts
 function account_currency(context) {
   return () => context.strategy?.account_currency ?? "USD";
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/margin_liquidation_price.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/margin_liquidation_price.ts
 function margin_liquidation_price(context) {
   return () => {
     const s = context.strategy;
@@ -21321,7 +21321,7 @@ function margin_liquidation_price(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/entry.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/entry.ts
 var ENTRY_SIGNATURES = [
   ["id", "direction", "qty", "limit", "stop", "oca_name", "oca_type", "comment", "alert_message", "disable_alert"]
 ];
@@ -21442,7 +21442,7 @@ function entry(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/exit.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/exit.ts
 var EXIT_SIGNATURES = [
   [
     "id",
@@ -21613,7 +21613,7 @@ function exit(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/close.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/close.ts
 var CLOSE_SIGNATURES = [["id", "comment", "qty", "qty_percent", "alert_message", "immediately", "disable_alert"]];
 var CLOSE_ARGS_TYPES = {
   id: "string",
@@ -21676,7 +21676,7 @@ function close(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/close_all.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/close_all.ts
 var CLOSE_ALL_SIGNATURES = [["comment", "alert_message", "immediately", "disable_alert"]];
 var CLOSE_ALL_ARGS_TYPES = {
   comment: "string",
@@ -21724,7 +21724,7 @@ function close_all(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/cancel.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/cancel.ts
 var CANCEL_SIGNATURES = [["id", "immediately"]];
 var CANCEL_ARGS_TYPES = { id: "string", immediately: "boolean" };
 function cancel(context) {
@@ -21742,7 +21742,7 @@ function cancel(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/cancel_all.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/cancel_all.ts
 function cancel_all(context) {
   return (...args) => {
     if (!context.strategy) {
@@ -21756,7 +21756,7 @@ function cancel_all(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/risk.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/risk.ts
 function risk(context) {
   return {
     allow_entry_in: (value) => {
@@ -21786,7 +21786,7 @@ function risk(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/convert_to_account.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/convert_to_account.ts
 function convert_to_account(context) {
   return (value) => {
     const s = context.strategy;
@@ -21797,7 +21797,7 @@ function convert_to_account(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/convert_to_symbol.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/convert_to_symbol.ts
 function convert_to_symbol(context) {
   return (value) => {
     const s = context.strategy;
@@ -21808,7 +21808,7 @@ function convert_to_symbol(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/methods/default_entry_qty.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/methods/default_entry_qty.ts
 function default_entry_qty(context) {
   return (fillPrice) => {
     if (!context.strategy) return 0;
@@ -21816,7 +21816,7 @@ function default_entry_qty(context) {
   };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/strategy/strategy.index.ts
+// ../velachart/vendor/pinets/src/namespaces/strategy/strategy.index.ts
 var methods5 = {
   any: any2,
   order: order2,
@@ -21894,7 +21894,7 @@ var Strategy = class {
   context;
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/Log.ts
+// ../velachart/vendor/pinets/src/namespaces/Log.ts
 function getTimezoneOffsetMinutes(timestamp, timezone) {
   const tz = timezone.trim();
   if (tz === "UTC" || tz === "GMT" || tz === "Etc/UTC") return 0;
@@ -21950,7 +21950,7 @@ var Log = class {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/Runtime.ts
+// ../velachart/vendor/pinets/src/namespaces/Runtime.ts
 var Runtime = class {
   constructor(context) {
     this.context = context;
@@ -21965,7 +21965,7 @@ var Runtime = class {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/javaRegex.ts
+// ../velachart/vendor/pinets/src/namespaces/javaRegex.ts
 var MAX_REGEX_PATTERN_LENGTH = 256;
 var MAX_REGEX_SUBJECT_LENGTH = 4096;
 var STANDALONE_STEP_LIMIT = 5e6;
@@ -22756,7 +22756,7 @@ function javaRegexFind(pattern, subject, charge) {
   }
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/timeZoneNames.ts
+// ../velachart/vendor/pinets/src/namespaces/timeZoneNames.ts
 var TIME_ZONE_NAMES = `
 ACST|Australian Central Standard Time|ACDT|Australian Central Daylight Time=Australia/Adelaide Australia/Broken_Hill Australia/Darwin Australia/North Australia/South Australia/Yancowinna
 ACT|Acre Standard Time|ACST|Acre Summer Time=America/Eirunepe America/Porto_Acre America/Rio_Branco Brazil/Acre
@@ -23053,7 +23053,7 @@ Pacific/Guam Pacific/Saipan=-5hlkw0:-56itc0 -4y8o00:-4nnvo0 -17w8w0:-10d9c0 -ohh
 Pacific/Honolulu Pacific/Johnston US/Hawaii=-ek1pa0:-cnoo20
 `;
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/formatTime.ts
+// ../velachart/vendor/pinets/src/namespaces/formatTime.ts
 var DEFAULT_TIME_FORMAT = "yyyy-MM-dd'T'HH:mm:ssZ";
 var FN = "str.format_time";
 var DAY = 864e5;
@@ -23409,7 +23409,7 @@ function formatTime(time2, format2, timezone) {
   return result2;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/Str.ts
+// ../velachart/vendor/pinets/src/namespaces/Str.ts
 var FORMAT_TIME_PARAMS = ["time", "format", "timezone"];
 var isNamedArgs = (a) => a !== null && typeof a === "object" && Object.getPrototypeOf(a) === Object.prototype;
 function argsByName(args, names) {
@@ -23700,7 +23700,7 @@ var Str = class {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/Timeframe.ts
+// ../velachart/vendor/pinets/src/namespaces/Timeframe.ts
 var unwrap = (v) => typeof v === "function" ? v() : v instanceof Series ? v.get(0) : v;
 var Timeframe = class {
   constructor(context) {
@@ -23797,7 +23797,7 @@ var Timeframe = class {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/Plots.ts
+// ../velachart/vendor/pinets/src/namespaces/Plots.ts
 var PLOT_SIGNATURE = [
   "series",
   "title",
@@ -24495,7 +24495,7 @@ __decorateClass([
   silentInSecondary
 ], FillHelper.prototype, "any", 1);
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/chart/ChartHelper.ts
+// ../velachart/vendor/pinets/src/namespaces/chart/ChartHelper.ts
 var ChartHelper = class {
   constructor(context) {
     this.context = context;
@@ -24562,7 +24562,7 @@ var ChartHelper = class {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/label/LabelObject.ts
+// ../velachart/vendor/pinets/src/namespaces/label/LabelObject.ts
 var _labelIdCounter = 0;
 var LabelObject = class _LabelObject {
   id;
@@ -24727,14 +24727,14 @@ var LabelObject = class _LabelObject {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/chart/resolvePoint.ts
+// ../velachart/vendor/pinets/src/namespaces/chart/resolvePoint.ts
 var isSet = (v) => v !== void 0 && v !== null && !(typeof v === "number" && isNaN(v));
 function resolvePoint(point, xloc2) {
   if (xloc2 === "bt") return { x: isSet(point.time) ? point.time : NaN, xloc: xloc2 };
   return { x: isSet(point.index) ? point.index : NaN, xloc: "bi" };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/label/LabelHelper.ts
+// ../velachart/vendor/pinets/src/namespaces/label/LabelHelper.ts
 var LABEL_NEW_SIGNATURES = [
   [
     "x",
@@ -25130,7 +25130,7 @@ __decorateClass([
   silentInSecondary
 ], LabelHelper.prototype, "delete", 1);
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/line/LineObject.ts
+// ../velachart/vendor/pinets/src/namespaces/line/LineObject.ts
 var _lineIdCounter = 0;
 var LineObject = class _LineObject {
   id;
@@ -25281,7 +25281,7 @@ var LineObject = class _LineObject {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/line/LineHelper.ts
+// ../velachart/vendor/pinets/src/namespaces/line/LineHelper.ts
 var LINE_NEW_SIGNATURES = [
   ["x1", "y1", "x2", "y2", "xloc", "extend", "color", "style", "width", "force_overlay"],
   ["first_point", "second_point", "xloc", "extend", "color", "style", "width", "force_overlay"]
@@ -25628,7 +25628,7 @@ __decorateClass([
   silentInSecondary
 ], LineHelper.prototype, "delete", 1);
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/box/BoxObject.ts
+// ../velachart/vendor/pinets/src/namespaces/box/BoxObject.ts
 var _boxIdCounter = 0;
 var BoxObject = class _BoxObject {
   id;
@@ -25853,7 +25853,7 @@ var BoxObject = class _BoxObject {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/box/BoxHelper.ts
+// ../velachart/vendor/pinets/src/namespaces/box/BoxHelper.ts
 var BOX_NEW_SIGNATURES = [
   ["left", "top", "right", "bottom", "border_color", "border_width", "border_style", "extend", "xloc", "bgcolor", "text", "text_size", "text_color", "text_halign", "text_valign", "text_wrap", "text_font_family", "force_overlay"],
   ["top_left", "bottom_right", "border_color", "border_width", "border_style", "extend", "xloc", "bgcolor", "text", "text_size", "text_color", "text_halign", "text_valign", "text_wrap", "text_font_family", "force_overlay"]
@@ -26241,7 +26241,7 @@ __decorateClass([
   silentInSecondary
 ], BoxHelper.prototype, "delete", 1);
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/linefill/LinefillObject.ts
+// ../velachart/vendor/pinets/src/namespaces/linefill/LinefillObject.ts
 var _linefillIdCounter = 0;
 var LinefillObject = class {
   id;
@@ -26310,7 +26310,7 @@ var LinefillObject = class {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/linefill/LinefillHelper.ts
+// ../velachart/vendor/pinets/src/namespaces/linefill/LinefillHelper.ts
 var LinefillHelper = class {
   constructor(context) {
     this.context = context;
@@ -26495,7 +26495,7 @@ __decorateClass([
   silentInSecondary
 ], LinefillHelper.prototype, "delete", 1);
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/polyline/PolylineObject.ts
+// ../velachart/vendor/pinets/src/namespaces/polyline/PolylineObject.ts
 var _polylineIdCounter = 0;
 var PolylineObject = class {
   id;
@@ -26550,7 +26550,7 @@ var PolylineObject = class {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/polyline/PolylineHelper.ts
+// ../velachart/vendor/pinets/src/namespaces/polyline/PolylineHelper.ts
 var PolylineHelper = class {
   constructor(context) {
     this.context = context;
@@ -26713,7 +26713,7 @@ __decorateClass([
   silentInSecondary
 ], PolylineHelper.prototype, "delete", 1);
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/table/TableObject.ts
+// ../velachart/vendor/pinets/src/namespaces/table/TableObject.ts
 var _tableIdCounter = 0;
 function truncCoord(v) {
   return Number.isFinite(v) ? Math.trunc(v) : NaN;
@@ -26918,7 +26918,7 @@ var TableObject = class {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/table/TableHelper.ts
+// ../velachart/vendor/pinets/src/namespaces/table/TableHelper.ts
 var TABLE_NEW_PARAMS = [
   "position",
   "columns",
@@ -27333,7 +27333,7 @@ __decorateClass([
   silentInSecondary
 ], TableHelper.prototype, "set_frame_width", 1);
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/footprint/FootprintHelper.ts
+// ../velachart/vendor/pinets/src/namespaces/footprint/FootprintHelper.ts
 function asFootprint(id, method) {
   const resolved = resolveArg(id);
   if (resolved instanceof FootprintObject) return resolved;
@@ -27380,7 +27380,7 @@ var FootprintHelper = class {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/footprint/VolumeRowHelper.ts
+// ../velachart/vendor/pinets/src/namespaces/footprint/VolumeRowHelper.ts
 function asRow(id, method) {
   const resolved = resolveArg(id);
   if (resolved instanceof VolumeRowObject) return resolved;
@@ -27424,7 +27424,7 @@ var VolumeRowHelper = class {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/Ticker.ts
+// ../velachart/vendor/pinets/src/namespaces/Ticker.ts
 var MODIFIER_PARAMS = ["session", "adjustment", "backadjustment", "settlement_as_close"];
 var isNamedArgs2 = (a) => a !== null && typeof a === "object" && Object.getPrototypeOf(a) === Object.prototype;
 function argsByName2(args, names) {
@@ -27594,7 +27594,7 @@ var Ticker = class {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/methodDispatch.ts
+// ../velachart/vendor/pinets/src/namespaces/methodDispatch.ts
 function baseType(pineType) {
   let s = pineType.trim();
   if (s.endsWith("[]")) return "array";
@@ -27652,7 +27652,7 @@ function receiverMatchesMethod(fn, udtName, recv) {
   }
 }
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/settings.ts
+// ../velachart/vendor/pinets/src/transpiler/settings.ts
 var KNOWN_NAMESPACES = ["ta", "math", "request", "array", "input", "color", "ticker", "strategy"];
 var NAMESPACES_LIKE = [
   "hline",
@@ -28083,7 +28083,7 @@ var CONTEXT_PINE_VARS = [
 ];
 var CONTEXT_CORE_VARS = ["na", "nz", "plot", "plotchar", "color", "hline", "fill"];
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/drawingParams.ts
+// ../velachart/vendor/pinets/src/namespaces/drawingParams.ts
 var ID2 = ["id"];
 var one2 = (name) => ["id", name];
 var LINE = {
@@ -28198,7 +28198,7 @@ var DRAWING_PARAMS = {
   table: TABLE
 };
 
-// ../../home/user/velachart/vendor/pinets/src/Context.class.ts
+// ../velachart/vendor/pinets/src/Context.class.ts
 var NA_DRAWING = new Proxy(
   {},
   { get: (_target, prop) => prop === "get_text" || prop === "get_tooltip" ? () => "" : () => NaN }
@@ -29181,7 +29181,7 @@ var Context = class _Context {
   //#endregion
 };
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/Syminfo.ts
+// ../velachart/vendor/pinets/src/namespaces/Syminfo.ts
 function splitSymbol(symbol2) {
   const value = Series.from(symbol2).get(0);
   if (value == null || typeof value === "number" && isNaN(value)) return ["", ""];
@@ -29198,7 +29198,7 @@ function createSyminfo(info) {
   };
 }
 
-// node_modules/astring/dist/astring.mjs
+// ../velachart/node_modules/astring/dist/astring.mjs
 var { stringify } = JSON;
 if (!String.prototype.repeat) {
   throw new Error(
@@ -30243,7 +30243,7 @@ function generate(node, options) {
   return state.output;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/analysis/ScopeManager.ts
+// ../velachart/vendor/pinets/src/transpiler/analysis/ScopeManager.ts
 var JS_GLOBAL_LITERALS = /* @__PURE__ */ new Set(["Infinity", "NaN", "undefined", "null", "true", "false"]);
 var JS_GLOBAL_OBJECTS = /* @__PURE__ */ new Set([
   "Math",
@@ -30903,7 +30903,7 @@ var ScopeManager = class {
 };
 var ScopeManager_default = ScopeManager;
 
-// node_modules/acorn-walk/dist/walk.mjs
+// ../velachart/node_modules/acorn-walk/dist/walk.mjs
 function simple(node, visitors, baseVisitor, state, override) {
   if (!baseVisitor) {
     baseVisitor = base;
@@ -31260,7 +31260,7 @@ base.MethodDefinition = base.PropertyDefinition = base.Property = function(node,
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/utils/ASTFactory.ts
+// ../velachart/vendor/pinets/src/transpiler/utils/ASTFactory.ts
 var CONTEXT_NAME = "$";
 var ASTFactory = {
   createIdentifier(name) {
@@ -31438,7 +31438,7 @@ var ASTFactory = {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/transformers/InjectionTransformer.ts
+// ../velachart/vendor/pinets/src/transpiler/transformers/InjectionTransformer.ts
 function injectImplicitImports(ast) {
   let mainBody = null;
   let contextParamName = CONTEXT_NAME;
@@ -31575,7 +31575,7 @@ function injectImplicitImports(ast) {
   }
 }
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/transformers/NormalizationTransformer.ts
+// ../velachart/vendor/pinets/src/transpiler/transformers/NormalizationTransformer.ts
 function normalizeNativeImports(ast) {
   let mainBody = null;
   let contextParamName = CONTEXT_NAME;
@@ -31663,7 +31663,7 @@ function normalizeNativeImports(ast) {
   }
 }
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/transformers/WrapperTransformer.ts
+// ../velachart/vendor/pinets/src/transpiler/transformers/WrapperTransformer.ts
 function checkFunctionWrapping(code) {
   try {
     const ast = parse3(code, {
@@ -31705,7 +31705,7 @@ ${code}
 }`;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/analysis/AnalysisPass.ts
+// ../velachart/vendor/pinets/src/transpiler/analysis/AnalysisPass.ts
 function transformNestedArrowFunctions(ast) {
   recursive(ast, null, {
     VariableDeclaration(node, state, c) {
@@ -32224,7 +32224,7 @@ function runAnalysisPass(ast, scopeManager) {
   return originalParamName;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/analysis/TypeInferencePass.ts
+// ../velachart/vendor/pinets/src/transpiler/analysis/TypeInferencePass.ts
 var INT_BUILTIN_VARS = /* @__PURE__ */ new Set([
   "bar_index",
   "last_bar_index",
@@ -32431,7 +32431,7 @@ function runTypeInferencePass(ast, _scopeManager, options = { intDivision: true 
   visit2(ast);
 }
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/analysis/LazyOperandPass.ts
+// ../velachart/vendor/pinets/src/transpiler/analysis/LazyOperandPass.ts
 var FUNCTION_TYPES = /* @__PURE__ */ new Set(["ArrowFunctionExpression", "FunctionExpression", "FunctionDeclaration"]);
 var LAZY_LOGICAL_OPERATORS = /* @__PURE__ */ new Set(["&&", "||", "??"]);
 function isNode(value) {
@@ -32481,7 +32481,7 @@ function markLazyOperands(ast, opts) {
   visit(ast, false, opts);
 }
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/transformers/ExpressionTransformer.ts
+// ../velachart/vendor/pinets/src/transpiler/transformers/ExpressionTransformer.ts
 var BUILTIN_SERIES_TYPES = {
   open: "float",
   high: "float",
@@ -33987,7 +33987,7 @@ function transformCallExpressionInner(node, scopeManager, namespace) {
   }
 }
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/transformers/StatementTransformer.ts
+// ../velachart/vendor/pinets/src/transpiler/transformers/StatementTransformer.ts
 function createLoopGuardNodes(guardName) {
   const counterDecl = {
     type: "VariableDeclaration",
@@ -35239,7 +35239,7 @@ function transformFunctionDeclaration(node, scopeManager, c) {
   }
 }
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/transformers/MainTransformer.ts
+// ../velachart/vendor/pinets/src/transpiler/transformers/MainTransformer.ts
 function deferVarInitializerFunctions(ast) {
   const baseVisitor = { ...base, LineComment: () => {
   } };
@@ -35723,7 +35723,7 @@ function runTransformationPass(ast, scopeManager, originalParamName, options = {
   });
 }
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/pineToJS/tokens.ts
+// ../velachart/vendor/pinets/src/transpiler/pineToJS/tokens.ts
 var TokenType3 = {
   // Literals
   NUMBER: "NUMBER",
@@ -35840,7 +35840,7 @@ var Token3 = class {
   // }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/pineToJS/lexer.ts
+// ../velachart/vendor/pinets/src/transpiler/pineToJS/lexer.ts
 var Lexer = class _Lexer {
   // TradingView counts a tab as four columns when measuring indentation.
   static TAB_WIDTH = 4;
@@ -36377,7 +36377,7 @@ var Lexer = class _Lexer {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/pineToJS/ast.ts
+// ../velachart/vendor/pinets/src/transpiler/pineToJS/ast.ts
 var ASTNode = class {
   constructor(type) {
     this.type = type;
@@ -36673,7 +36673,7 @@ var SwitchCase = class extends ASTNode {
   statements;
 };
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/pineToJS/imports.ts
+// ../velachart/vendor/pinets/src/transpiler/pineToJS/imports.ts
 function parseImportPath(path2) {
   const parts = path2.split("/");
   const version2 = Number(parts[2]);
@@ -36729,7 +36729,7 @@ function scanImports(source2) {
   return specs;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/pineToJS/builtinParams.ts
+// ../velachart/vendor/pinets/src/transpiler/pineToJS/builtinParams.ts
 var BUILTIN_PARAMS = {
   "array.new_bool": [["size", "initial_value"]],
   "array.new_box": [["size", "initial_value"]],
@@ -36952,7 +36952,7 @@ var BUILTIN_PARAMS = {
   "volume_row.up_price": [["id"]]
 };
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/pineToJS/parser.ts
+// ../velachart/vendor/pinets/src/transpiler/pineToJS/parser.ts
 var TYPE_QUALIFIERS = ["const", "simple", "series"];
 var Parser4 = class _Parser {
   tokens;
@@ -38892,7 +38892,7 @@ var Parser4 = class _Parser {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/pineToJS/overloads.ts
+// ../velachart/vendor/pinets/src/transpiler/pineToJS/overloads.ts
 var QUALIFIERS = /^(series|simple|const|input)\s+/;
 var STRING_CALLS = /* @__PURE__ */ new Set([
   "str.tostring",
@@ -39093,7 +39093,7 @@ function resolveFunctionOverloads(ast) {
   visit2(ast.body);
 }
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/pineToJS/codegen.ts
+// ../velachart/vendor/pinets/src/transpiler/pineToJS/codegen.ts
 var CONFLICTING_NAMES = new Set(CONTEXT_PINE_VARS);
 var isStringType = (varType) => typeof varType === "string" && /(^|\s)string$/.test(varType);
 var isNaIdentifier = (node) => node?.type === "Identifier" && node.name === "na";
@@ -41286,7 +41286,7 @@ var CodeGenerator = class {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/pineToJS/inputs/constEval.ts
+// ../velachart/vendor/pinets/src/transpiler/pineToJS/inputs/constEval.ts
 var MATH_CONSTANTS = { pi: Math.PI, e: Math.E, phi: 1.618033988749895, rphi: 0.618033988749895 };
 var COLOR_LITERAL2 = /^#[0-9a-f]{6}([0-9a-f]{2})?$/i;
 var num3 = (value, type, exact2 = true) => Number.isFinite(value) ? { value, type, exact: exact2 } : void 0;
@@ -41502,7 +41502,7 @@ function evalTimestamp(ds) {
   return num3(t, "int", hasZone);
 }
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/pineToJS/inputs/qualifiers.ts
+// ../velachart/vendor/pinets/src/transpiler/pineToJS/inputs/qualifiers.ts
 var RANK = { const: 0, input: 1, simple: 2, series: 3 };
 var maxQual = (...qs) => qs.reduce((a, b) => RANK[b] > RANK[a] ? b : a, "const");
 var BUILTIN_VARIABLES = {};
@@ -41683,7 +41683,7 @@ function startPos(node) {
   }
 }
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/pineToJS/inputs/analyzeInputs.ts
+// ../velachart/vendor/pinets/src/transpiler/pineToJS/inputs/analyzeInputs.ts
 var UNTITLED = "untitled";
 var TYPED_INPUT_FNS = /* @__PURE__ */ new Set([
   "bool",
@@ -42274,7 +42274,7 @@ function forEachNode(root, visit2) {
   walk2(root, null, "");
 }
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/pineToJS/version.ts
+// ../velachart/vendor/pinets/src/transpiler/pineToJS/version.ts
 function extractPineScriptVersion(sourceCode) {
   const versionRegex = /^\s*\/\/\s*@version\s*=\s*(\d+)\s*$/im;
   const match = sourceCode.match(versionRegex);
@@ -42288,7 +42288,7 @@ function extractStrategyAlertMessage(sourceCode) {
   return match ? match[1] ?? "" : null;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/pineToJS/linker.ts
+// ../velachart/vendor/pinets/src/transpiler/pineToJS/linker.ts
 var BUILTIN_NAMES = new Set(CONTEXT_PINE_VARS);
 var TYPE_WORD = /[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)?/g;
 var LibraryModule = class {
@@ -42676,13 +42676,13 @@ var Linker = class {
   emit(targets, included) {
     const order3 = [];
     const seen = /* @__PURE__ */ new Set();
-    const add = (target) => {
+    const add2 = (target) => {
       if (isMissing(target) || seen.has(target)) return;
       seen.add(target);
-      for (const dep of target.imports.values()) add(dep);
+      for (const dep of target.imports.values()) add2(dep);
       order3.push(target);
     };
-    for (const target of targets.values()) add(target);
+    for (const target of targets.values()) add2(target);
     return order3.flatMap((mod2) => mod2.decls.filter((d) => included.has(d)).map((d) => d.node));
   }
 };
@@ -42721,7 +42721,7 @@ function toIdentifier(node, name) {
   node.name = name;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/pineToJS/pineToJS.index.ts
+// ../velachart/vendor/pinets/src/transpiler/pineToJS/pineToJS.index.ts
 function pineToJS(sourceCode, options = {}) {
   const version2 = extractPineScriptVersion(sourceCode);
   if (version2 === null) {
@@ -42769,7 +42769,7 @@ function pineToJS(sourceCode, options = {}) {
   }
 }
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/slicing/buildLtfSlices.ts
+// ../velachart/vendor/pinets/src/transpiler/slicing/buildLtfSlices.ts
 var SLICING_TARGETS = /* @__PURE__ */ new Set(["security_lower_tf", "security"]);
 var AST_SKIP_KEYS = /* @__PURE__ */ new Set([
   "type",
@@ -43016,7 +43016,7 @@ function buildLtfSlices(ast, compileFinal = compilePineArtifact) {
   return slices;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/transpiler/index.ts
+// ../velachart/vendor/pinets/src/transpiler/index.ts
 function getPineTSFromSource(source2, opts = {}) {
   assertCompilerLibrariesBudget(opts.libraries);
   if (typeof source2 === "function") {
@@ -43162,7 +43162,7 @@ function transpile(source2, options = { debug: false, ln: false }) {
   return mainFn;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/Indicator/scanInputs.ts
+// ../velachart/vendor/pinets/src/Indicator/scanInputs.ts
 var TYPE_BY_FN = {
   bool: "bool",
   color: "color",
@@ -43238,7 +43238,7 @@ function normalizeDisplay(v) {
   return void 0;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/Indicator/inputProxy.ts
+// ../velachart/vendor/pinets/src/Indicator/inputProxy.ts
 function buildInputProxy(metas, onSet) {
   const metaByKey = /* @__PURE__ */ new Map();
   const entries = [];
@@ -43262,7 +43262,183 @@ function buildInputProxy(metas, onSet) {
   return { proxy, values: values2, metaByKey };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/Indicator/propsSchema.ts
+// ../velachart/vendor/pinets/src/transpiler/pineToJS/v4tov5.ts
+var NAMESPACED = {};
+var add = (ns, names) => names.split(/\s+/).filter(Boolean).forEach((n) => NAMESPACED[n] = `${ns}.${n}`);
+add("ta", `alma atr barssince bb bbw cci change cmo cog correlation cross crossover crossunder cum dev dmi ema falling
+    highest highestbars hma kc kcw linreg lowest lowestbars macd median mfi mode mom percentile_linear_interpolation
+    percentile_nearest_rank percentrank pivothigh pivotlow range rising rma roc rsi sar sma stdev stoch supertrend
+    swma tsi valuewhen variance vwap vwma wma wpr`);
+add("math", "abs acos asin atan avg ceil cos exp floor log log10 max min pow random round round_to_mintick sign sin sqrt sum tan todegrees toradians");
+add("request", "security financial quandl splits dividends earnings");
+add("ticker", "heikinashi renko linebreak kagi pointfigure");
+NAMESPACED.tostring = "str.tostring";
+NAMESPACED.tonumber = "str.tonumber";
+NAMESPACED.tickerid = "ticker.new";
+NAMESPACED.study = "indicator";
+var VARIABLES = Object.fromEntries(
+  "tr obv accdist iii nvi pvi pvt wad wvad ii vwap".split(" ").map((n) => [n, `ta.${n}`])
+);
+var INPUT_TYPES = {
+  "input.integer": "input.int",
+  "input.float": "input.float",
+  "input.bool": "input.bool",
+  "input.string": "input.string",
+  "input.source": "input.source",
+  "input.resolution": "input.timeframe",
+  "input.symbol": "input.symbol",
+  "input.session": "input.session",
+  "input.time": "input.time",
+  "input.color": "input.color",
+  integer: "input.int",
+  float: "input.float",
+  bool: "input.bool",
+  string: "input.string",
+  source: "input.source",
+  resolution: "input.timeframe",
+  symbol: "input.symbol",
+  session: "input.session"
+};
+var SOURCES = /* @__PURE__ */ new Set(["open", "high", "low", "close", "volume", "hl2", "hlc3", "ohlc4", "hlcc4"]);
+var TRANSP_CALLS = { plot: 2, plotshape: 4, plotchar: 4, plotarrow: -1, plotcandle: 5, plotbar: 5, bgcolor: 0, barcolor: 0, fill: 2, hline: 2 };
+function mask(src) {
+  const m = new Uint8Array(src.length);
+  for (let i2 = 0; i2 < src.length; i2++) {
+    const c = src[i2];
+    if (c === "/" && src[i2 + 1] === "/") {
+      while (i2 < src.length && src[i2] !== "\n") m[i2++] = 1;
+    } else if (c === '"' || c === "'") {
+      m[i2++] = 1;
+      while (i2 < src.length && src[i2] !== c && src[i2] !== "\n") {
+        if (src[i2] === "\\") m[i2++] = 1;
+        m[i2++] = 1;
+      }
+      if (i2 < src.length) m[i2] = 1;
+    }
+  }
+  return m;
+}
+function closeParen(src, m, open) {
+  let depth = 0;
+  for (let i2 = open; i2 < src.length; i2++) {
+    if (m[i2]) continue;
+    const c = src[i2];
+    if (c === "(" || c === "[") depth++;
+    else if (c === ")" || c === "]") {
+      depth--;
+      if (depth === 0) return i2 + 1;
+    }
+  }
+  return -1;
+}
+function splitArgs(inner) {
+  const m = mask(inner);
+  const parts = [];
+  let depth = 0;
+  let start = 0;
+  for (let i2 = 0; i2 < inner.length; i2++) {
+    if (m[i2]) continue;
+    const c = inner[i2];
+    if (c === "(" || c === "[") depth++;
+    else if (c === ")" || c === "]") depth--;
+    else if (c === "," && depth === 0) {
+      parts.push(inner.slice(start, i2));
+      start = i2 + 1;
+    }
+  }
+  parts.push(inner.slice(start));
+  if (parts.length === 1 && !parts[0].trim()) return [];
+  return parts.map((p) => {
+    const named = /^\s*([A-Za-z_]\w*)\s*=(?!=)\s*([\s\S]*)$/.exec(p);
+    return named ? { name: named[1], value: named[2].trim() } : { name: null, value: p.trim() };
+  });
+}
+var joinArgs = (args) => args.map((a) => a.name ? `${a.name}=${a.value}` : a.value).join(", ");
+function rewriteCalls(src, names, fn) {
+  const m = mask(src);
+  const starts = [];
+  const re = new RegExp(`(?<![\\w.])(${names.source})\\s*\\(`, "g");
+  for (let x; x = re.exec(src); ) {
+    if (!m[x.index]) starts.push({ at: x.index, name: x[1], open: x.index + x[0].length - 1 });
+  }
+  for (const s of starts.reverse()) {
+    const cm = mask(src);
+    const end = closeParen(src, cm, s.open);
+    if (end < 0) continue;
+    const out = fn(s.name, splitArgs(src.slice(s.open + 1, end - 1)));
+    if (out != null) src = src.slice(0, s.at) + out + src.slice(end);
+  }
+  return src;
+}
+function inferInputFn(defval) {
+  const v = (defval ?? "").trim();
+  if (/^(true|false)$/.test(v)) return "input.bool";
+  if (/^-?\d+$/.test(v)) return "input.int";
+  if (/^-?(\d+\.\d*|\.\d+|\d+(\.\d*)?e-?\d+)$/i.test(v)) return "input.float";
+  if (/^["']/.test(v)) return "input.string";
+  if (SOURCES.has(v)) return "input.source";
+  if (/^(color\.|#[0-9a-f]{6})/i.test(v)) return "input.color";
+  return "input";
+}
+function userNames(src) {
+  const names = /* @__PURE__ */ new Set();
+  const m = mask(src);
+  const re = /^[ \t]*(?:var\s+|varip\s+)?(?:(?:float|int|bool|string|color)\s+)?([A-Za-z_]\w*)\s*(?:\([^)\n]*\)\s*=>|=(?!=)|:=)/gm;
+  for (let x; x = re.exec(src); ) if (!m[x.index + x[0].indexOf(x[1])]) names.add(x[1]);
+  for (const t of src.matchAll(/^[ \t]*\[([^\]\n]+)\]\s*=/gm)) t[1].split(",").forEach((n) => names.add(n.trim()));
+  return names;
+}
+function convertV4ToV5(source2) {
+  let src = source2.replace(/^(\s*\/\/\s*@version\s*=\s*)\d+(\s*)$/m, "$15$2");
+  const own = userNames(src);
+  src = rewriteCalls(src, /input/, (_, args) => {
+    const typeArg = args.find((a) => a.name === "type");
+    const defval = args.find((a) => a.name === "defval") ?? args.find((a) => !a.name);
+    const fn = typeArg ? INPUT_TYPES[typeArg.value] ?? "input" : inferInputFn(defval?.value);
+    return `${fn}(${joinArgs(args.filter((a) => a !== typeArg))})`;
+  });
+  if (!own.has("iff")) {
+    src = rewriteCalls(src, /iff/, (_, args) => args.length === 3 ? `(${args[0].value} ? ${args[1].value} : ${args[2].value})` : null);
+  }
+  src = rewriteCalls(src, new RegExp(Object.keys(TRANSP_CALLS).join("|")), (_, args) => {
+    const t = args.find((a) => a.name === "transp");
+    if (!t) return null;
+    const rest = args.filter((a) => a !== t);
+    const pos = TRANSP_CALLS[_];
+    const positional = pos >= 0 && rest.slice(0, pos + 1).every((a) => !a.name) ? rest[pos] : void 0;
+    const colorArg = rest.find((a) => a.name === "color") ?? positional;
+    if (colorArg && !/^na$/.test(colorArg.value)) colorArg.value = `color.new(${colorArg.value}, ${t.value})`;
+    return `${_}(${joinArgs(rest)})`;
+  });
+  src = rewriteCalls(src, /strategy\.(?:entry|order)/, (name, args) => {
+    const named = args.find((a2) => a2.name === "long");
+    const positional = !named && args[1] && !args[1].name ? args[1] : null;
+    const a = named ?? positional;
+    if (!a) return null;
+    const v = a.value.trim();
+    const dir = v === "true" || v === "strategy.long" ? "strategy.long" : v === "false" || v === "strategy.short" ? "strategy.short" : `(${v}) ? strategy.long : strategy.short`;
+    if (named) {
+      named.name = "direction";
+      named.value = dir;
+    } else positional.value = dir;
+    return `${name}(${joinArgs(args)})`;
+  });
+  src = rewriteCalls(src, /study/, (_, args) => {
+    for (const a of args) if (a.name === "resolution") a.name = "timeframe";
+    return `indicator(${joinArgs(args)})`;
+  });
+  const m = mask(src);
+  src = src.replace(/(?<![\w.])([A-Za-z_]\w*)(?![\w])(\s*\()?/g, (whole, name, paren, offset2) => {
+    if (m[offset2] || own.has(name)) return whole;
+    if (paren && NAMESPACED[name]) return NAMESPACED[name] + paren;
+    if (!paren && VARIABLES[name] && !/^\s*=(?!=)/.test(src.slice(offset2 + name.length))) return VARIABLES[name];
+    return whole;
+  });
+  src = src.replace(/(?<![\w.])input\.(integer|resolution)\b/g, (_, t) => t === "integer" ? "input.int" : "input.timeframe");
+  return src;
+}
+
+// ../velachart/vendor/pinets/src/Indicator/propsSchema.ts
 var SHARED_PROPS = [
   // any const string — script title
   { name: "title", type: "string", defval: "", mutable: false, appliesTo: "both" },
@@ -43387,7 +43563,7 @@ function propsForDeclaration(type) {
   return type === "strategy" ? STRATEGY_PROPS : INDICATOR_PROPS;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/Indicator/scanDeclaration.ts
+// ../velachart/vendor/pinets/src/Indicator/scanDeclaration.ts
 function scanDeclaration(source2) {
   if (typeof source2 === "string") {
     return scanPineDeclaration(source2);
@@ -43491,7 +43667,7 @@ function walk(node, visit2) {
   }
 }
 
-// ../../home/user/velachart/vendor/pinets/src/Indicator/propProxy.ts
+// ../velachart/vendor/pinets/src/Indicator/propProxy.ts
 function buildPropProxy(props, sourceArgs, onSet) {
   const propByName = /* @__PURE__ */ new Map();
   const entries = [];
@@ -43511,7 +43687,7 @@ function buildPropProxy(props, sourceArgs, onSet) {
   return { proxy, values: values2, propByName };
 }
 
-// ../../home/user/velachart/vendor/pinets/src/imports/BaseImportResolver.ts
+// ../velachart/vendor/pinets/src/imports/BaseImportResolver.ts
 var BaseImportResolver = class {
   _configured;
   _resolverName;
@@ -43578,7 +43754,7 @@ var BaseImportResolver = class {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/imports/Function/FunctionImportResolver.class.ts
+// ../velachart/vendor/pinets/src/imports/Function/FunctionImportResolver.class.ts
 var FunctionImportResolver = class extends BaseImportResolver {
   constructor(_fn) {
     super({ requiresConfig: false, resolverName: "Function" });
@@ -43593,7 +43769,7 @@ function toImportResolver(resolver) {
   return typeof resolver === "function" ? new FunctionImportResolver(resolver) : resolver;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/imports/resolveImports.ts
+// ../velachart/vendor/pinets/src/imports/resolveImports.ts
 var MAX_IMPORT_RESOLUTION_MS = 3e4;
 async function resolveImports(source2, resolver, budget) {
   const libraries = {};
@@ -43685,10 +43861,10 @@ async function resolveImports(source2, resolver, budget) {
   }
 }
 
-// ../../home/user/velachart/vendor/pinets/src/security/SourceMode.ts
+// ../velachart/vendor/pinets/src/security/SourceMode.ts
 var SOURCE_POLICY_VERSION = 1;
 
-// ../../home/user/velachart/vendor/pinets/src/Indicator/Indicator.class.ts
+// ../velachart/vendor/pinets/src/Indicator/Indicator.class.ts
 var Indicator = class _Indicator {
   source;
   inputs;
@@ -43713,6 +43889,10 @@ var Indicator = class _Indicator {
   _explicitPropOverrides = /* @__PURE__ */ new Set();
   // names the user wrote via .prop.X = ...
   constructor(source2, inputs = {}) {
+    if (typeof source2 === "string") {
+      const v = extractPineScriptVersion(source2);
+      if (v !== null && v >= 3 && v < 5) source2 = convertV4ToV5(source2);
+    }
     this.source = source2;
     this.inputs = inputs;
     Object.defineProperty(this, "input", {
@@ -43915,7 +44095,7 @@ function detectViewportUsage(fn) {
   });
 }
 
-// ../../home/user/velachart/vendor/pinets/src/namespaces/marketHours.ts
+// ../velachart/vendor/pinets/src/namespaces/marketHours.ts
 var WEEKDAYS = /* @__PURE__ */ new Set([2, 3, 4, 5, 6]);
 function isMarketOpenAt(session2, timezone, timestamp) {
   const text3 = (session2 ?? "").trim();
@@ -43926,7 +44106,7 @@ function isMarketOpenAt(session2, timezone, timestamp) {
   return isInSessionSpec({ ...spec, days }, p.hour * 60 + p.minute, p.dayOfWeek);
 }
 
-// ../../home/user/velachart/vendor/pinets/src/PineTS.class.ts
+// ../velachart/vendor/pinets/src/PineTS.class.ts
 function getTimeframeDurationMs(timeframe2) {
   const tf = parseTimeframe(timeframe2);
   return tf ? timeframeSeconds(tf) * 1e3 : 864e5;
@@ -45103,7 +45283,7 @@ var PineTS = class {
 };
 var PineTS_class_default = PineTS;
 
-// ../../home/user/velachart/vendor/pinets/src/marketData/readBudgetedJson.ts
+// ../velachart/vendor/pinets/src/marketData/readBudgetedJson.ts
 async function readBudgetedText(response, budget) {
   if (!budget) return response.text();
   const reader = response.body?.getReader?.();
@@ -45148,7 +45328,7 @@ async function readBudgetedJson(response, budget) {
   return JSON.parse(await readBudgetedText(response, budget));
 }
 
-// ../../home/user/velachart/vendor/pinets/src/marketData/Binance/BinanceProvider.class.ts
+// ../velachart/vendor/pinets/src/marketData/Binance/BinanceProvider.class.ts
 var BINANCE_API_URL_DEFAULT = "https://api.binance.com/api/v3";
 var BINANCE_API_URL_US = "https://api.binance.us/api/v3";
 var MAX_PAGINATION_REQUESTS = 200;
@@ -45615,7 +45795,7 @@ var BinanceProvider = class extends BaseProvider {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/marketData/requestProviderPage.ts
+// ../velachart/vendor/pinets/src/marketData/requestProviderPage.ts
 async function requestProviderPage(url, init, options, consume) {
   const budget = options?.budget;
   const signals = [...new Set([init.signal, options?.signal, budget?.providerSignal].filter((signal) => signal !== void 0 && signal !== null))];
@@ -45650,7 +45830,7 @@ async function requestProviderPage(url, init, options, consume) {
   }
 }
 
-// ../../home/user/velachart/vendor/pinets/src/marketData/FMP/FMPProvider.class.ts
+// ../velachart/vendor/pinets/src/marketData/FMP/FMPProvider.class.ts
 var FMP_BASE_URL = "https://financialmodelingprep.com";
 var FOREX_CURRENCIES = /* @__PURE__ */ new Set([
   "USD",
@@ -46057,7 +46237,7 @@ var FMPProvider = class extends BaseProvider {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/marketData/Alpaca/AlpacaProvider.class.ts
+// ../velachart/vendor/pinets/src/marketData/Alpaca/AlpacaProvider.class.ts
 var ALPACA_DATA_URL = "https://data.alpaca.markets";
 var ALPACA_TRADING_URL_PAPER = "https://paper-api.alpaca.markets/v2";
 var ALPACA_TRADING_URL_LIVE = "https://api.alpaca.markets/v2";
@@ -46468,7 +46648,7 @@ var AlpacaProvider = class extends BaseProvider {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/marketData/Mock/MockProvider.class.ts
+// ../velachart/vendor/pinets/src/marketData/Mock/MockProvider.class.ts
 import * as fs from "fs";
 import * as path from "path";
 import { fileURLToPath } from "url";
@@ -46780,7 +46960,7 @@ var MockProvider = class extends BaseProvider {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/marketData/Provider.class.ts
+// ../velachart/vendor/pinets/src/marketData/Provider.class.ts
 var isNodeEnvironment = typeof process !== "undefined" && process.versions && process.versions.node;
 var MockProviderInstance = null;
 if (isNodeEnvironment) {
@@ -46798,7 +46978,7 @@ var Provider = {
   ...MockProviderInstance ? { Mock: MockProviderInstance } : {}
 };
 
-// ../../home/user/velachart/vendor/pinets/src/imports/Map/MapImportResolver.class.ts
+// ../velachart/vendor/pinets/src/imports/Map/MapImportResolver.class.ts
 var MapImportResolver = class extends BaseImportResolver {
   _libraries = {};
   constructor(config) {
@@ -46823,7 +47003,7 @@ var MapImportResolver = class extends BaseImportResolver {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/imports/utils.ts
+// ../velachart/vendor/pinets/src/imports/utils.ts
 function fillTemplate(template, info) {
   return template.replace(/\{(path|user|name|version)\}/g, (_, key) => String(info[key]));
 }
@@ -46866,7 +47046,7 @@ async function fetchText(fetchFn, url, headers, signal) {
   return source2;
 }
 
-// ../../home/user/velachart/vendor/pinets/src/imports/Url/UrlImportResolver.class.ts
+// ../velachart/vendor/pinets/src/imports/Url/UrlImportResolver.class.ts
 var UrlImportResolver = class extends BaseImportResolver {
   _url = null;
   _headers;
@@ -46890,7 +47070,7 @@ var UrlImportResolver = class extends BaseImportResolver {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/imports/GitHub/GitHubImportResolver.class.ts
+// ../velachart/vendor/pinets/src/imports/GitHub/GitHubImportResolver.class.ts
 var GitHubImportResolver = class extends BaseImportResolver {
   _location = null;
   _token;
@@ -46962,7 +47142,7 @@ function parseGitHubUrl(url) {
   throw new Error(`Unsupported GitHub URL: "${url}". Use a repository, folder (/tree/...) or file (/blob/...) URL`);
 }
 
-// ../../home/user/velachart/vendor/pinets/src/imports/File/FileImportResolver.class.ts
+// ../velachart/vendor/pinets/src/imports/File/FileImportResolver.class.ts
 import * as fs2 from "fs";
 var FileImportResolver = class extends BaseImportResolver {
   _dir = null;
@@ -46999,7 +47179,7 @@ var FileImportResolver = class extends BaseImportResolver {
   }
 };
 
-// ../../home/user/velachart/vendor/pinets/src/imports/ImportResolver.class.ts
+// ../velachart/vendor/pinets/src/imports/ImportResolver.class.ts
 var isNodeEnvironment2 = typeof process !== "undefined" && process.versions && process.versions.node;
 var FileImportResolverInstance = null;
 if (isNodeEnvironment2) {
@@ -47017,5 +47197,6 @@ var ImportResolver = {
   ...FileImportResolverInstance ? { File: FileImportResolverInstance } : {}
 };
 export {
-  PineTS_class_default as PineTS
+  PineTS_class_default as PineTS,
+  convertV4ToV5
 };
