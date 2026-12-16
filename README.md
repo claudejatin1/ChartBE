@@ -1,12 +1,16 @@
 # ChartBE
 
-Small CORS proxy that lets [VelaChart](https://claudejatin1.github.io/VelaChart/) read ZebPay futures market data from the browser.
+Small CORS proxy that lets [VelaChart](https://claudejatin1.github.io/VelaChart/) read exchange market data from the browser. Deployed on Render at https://chartbe.onrender.com.
 
 | Method | Path | Upstream |
 |---|---|---|
 | GET | `/exchange/exchangeInfo` | `https://futuresbe.zebpay.com/exchange/exchangeInfo` |
 | POST | `/market/klines` (JSON `{pair, interval, endTime, limit}`) | `https://futuresbe.zebpay.com/market/klines` |
+| GET | `/delta/v2/{assets,products,tickers,history/candles}` | `https://api.india.delta.exchange/v2/...` |
+| GET | `/deltacdn/v2/...` (same paths) | `https://cdn.india.deltaex.org/v2/...` |
 | GET | `/health` | — |
+
+VelaChart currently uses the Delta routes; ZebPay blocks Render's IP (403).
 
 Paths mirror ZebPay's, so VelaChart only needs its base URL swapped: open
 `https://claudejatin1.github.io/VelaChart/?api=<chartbe-url>` or build VelaChart with `VITE_ZEBPAY_BASE_URL=<chartbe-url>`.
