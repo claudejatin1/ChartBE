@@ -1,0 +1,13 @@
+{
+  "name": "chartbe",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CORS proxy for ZebPay futures market data, used by VelaChart",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "dev:worker": "npx wrangler dev",
+    "deploy:worker": "npx wrangler deploy"
+  }
+}

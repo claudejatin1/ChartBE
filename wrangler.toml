@@ -1,0 +1,6 @@
+name = "chartbe"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://claudejatin1.github.io,http://localhost:5173,http://127.0.0.1:5173"
