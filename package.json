@@ -3,11 +3,16 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "CORS proxy for ZebPay futures market data, used by VelaChart",
-  "engines": { "node": ">=18" },
+  "description": "Backend for VelaChart: exchange data CORS proxy, backtest MCP server and AI backtest chat",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node server.js",
     "dev:worker": "npx wrangler dev",
     "deploy:worker": "npx wrangler deploy"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
   }
 }
