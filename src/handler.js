@@ -12,7 +12,7 @@ const ROUTES = {
 /** Delta Exchange India public market data, under a /delta prefix (GET only). */
 const DELTA_API = 'https://api.india.delta.exchange';
 const DELTA_CDN = 'https://cdn.india.deltaex.org';
-const DELTA_PATHS = ['/v2/assets', '/v2/products', '/v2/tickers', '/v2/history/candles'];
+const DELTA_PATHS = ['/v2/assets', '/v2/products', '/v2/tickers', '/v2/history/candles', '/v2/l2orderbook', '/v2/trades'];
 
 function resolve(method, pathname) {
   const key = `${method} ${pathname}`;

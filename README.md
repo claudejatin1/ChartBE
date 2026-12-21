@@ -6,7 +6,7 @@ Small CORS proxy that lets [VelaChart](https://claudejatin1.github.io/VelaChart/
 |---|---|---|
 | GET | `/exchange/exchangeInfo` | `https://futuresbe.zebpay.com/exchange/exchangeInfo` |
 | POST | `/market/klines` (JSON `{pair, interval, endTime, limit}`) | `https://futuresbe.zebpay.com/market/klines` |
-| GET | `/delta/v2/{assets,products,tickers,history/candles}` | `https://api.india.delta.exchange/v2/...` |
+| GET | `/delta/v2/{assets,products,tickers,history/candles,l2orderbook,trades}` | `https://api.india.delta.exchange/v2/...` |
 | GET | `/deltacdn/v2/...` (same paths) | `https://cdn.india.deltaex.org/v2/...` |
 | GET | `/health` | — |
 
